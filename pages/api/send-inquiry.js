@@ -31,11 +31,13 @@ export default async function handler(req, res) {
   }
   recent.set(key, now);
 
-  const { name, company, email, requirement, rmm, endpoints, intent, leadType, qa } = parsed.value;
+  const { name, company, email, requirement, rmm, endpoints, intent, asset, page, leadType, qa } = parsed.value;
   const safeCompany = company.replace(/[\r\n]/g, ' ');
   const emailText = [
     qa ? 'QA: this message was marked as a test. Do not treat it as a prospect.' : '',
     `Lead type: ${leadType}`,
+    asset ? `Asset: ${asset}` : '',
+    page ? `Page: ${page}` : '',
     intent ? `Intent: ${intent}` : '',
     `Name: ${name || '(not given)'}`,
     `Company: ${safeCompany}`,
@@ -51,7 +53,7 @@ export default async function handler(req, res) {
 
   const subjects = {
     audit: `NOC247 alert audit request - ${safeCompany}`,
-    asset: `NOC247 template request - ${safeCompany}`,
+    asset: `NOC247 template request - ${asset || 'file'} - ${page || 'site'} - ${safeCompany}`,
     enquiry: `NOC247 website inquiry - ${safeCompany}`,
   };
 

@@ -6,6 +6,7 @@ import FaqList from './FaqList';
 import WorkflowDiagram from './WorkflowDiagram';
 import NocFlow from './NocFlow';
 import LeadForm from './LeadForm';
+import DownloadGate, { GatedDownloadLink, isGatedDownload } from './DownloadGate';
 import ScopingLink from './ScopingLink';
 import { Paragraphs, RichText } from './RichText';
 import { webPageGraph } from '../lib/site';
@@ -35,6 +36,7 @@ export default function ContentPage({
   const graph = webPageGraph({ path, title, description, crumbs: trail });
 
   return (
+    <DownloadGate>
     <MarketingShell activePath={path}>
       <PageMeta title={title} description={description} path={path} jsonLd={graph} />
       <section className="bg-white pt-14 pb-8 md:pt-20">
@@ -109,13 +111,12 @@ export default function ContentPage({
           <div className="container mx-auto px-4 md:px-8">
             <div className="mx-auto max-w-3xl">
               <h2 className="font-display text-2xl text-brand-700">{downloads.heading}</h2>
-              {downloads.body ? <p className="mt-3 leading-7 text-brand-600">{downloads.body}</p> : null}
               <ul className="mt-4 space-y-2 text-brand-700">
                 {downloads.files.map((file) => (
                   <li key={file.href}>
-                    <a className="link-underline" href={file.href} data-download="true">
+                    <GatedDownloadLink className="link-underline" href={file.href}>
                       {file.label}
-                    </a>
+                    </GatedDownloadLink>
                   </li>
                 ))}
               </ul>
@@ -151,10 +152,14 @@ export default function ContentPage({
           <div className="container mx-auto px-4 md:px-8">
             <div className="mx-auto max-w-3xl">
               <h2 className="font-display text-3xl text-brand-700">{cta.heading}</h2>
-              <p className="mt-4 leading-7 text-brand-600">{cta.body}</p>
+              {cta.body ? <p className="mt-4 leading-7 text-brand-600">{cta.body}</p> : null}
               <div className="mt-6 flex flex-wrap gap-3">
                 {cta.calendly ? (
                   <ScopingLink className="btn-accent inline-flex">{cta.label}</ScopingLink>
+                ) : isGatedDownload(cta.href) ? (
+                  <GatedDownloadLink className="btn-accent inline-flex" href={cta.href}>
+                    {cta.label}
+                  </GatedDownloadLink>
                 ) : (
                   <Link href={cta.href || '/contact'} className="btn-accent inline-flex">
                     {cta.label}
@@ -171,5 +176,6 @@ export default function ContentPage({
         </section>
       ) : null}
     </MarketingShell>
+    </DownloadGate>
   );
 }

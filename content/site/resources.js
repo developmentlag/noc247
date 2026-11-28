@@ -124,7 +124,6 @@ const holiday = resource({
   ],
   downloads: {
     heading: 'Editable holiday freeze pack',
-    body: 'Version 28 November 2026. The PDF is the short read. The CSV files open in a spreadsheet.',
     files: [
       { href: '/downloads/holiday-change-freeze.pdf', label: 'Holiday change freeze (PDF)' },
       { href: '/downloads/holiday-freeze-approval-matrix.csv', label: 'Emergency approval matrix (CSV)' },
@@ -134,7 +133,6 @@ const holiday = resource({
   },
   cta: {
     heading: 'Get the editable holiday freeze pack',
-    body: 'The PDF is the short read. The CSV files are the approval matrix and the coverage worksheet. You can edit them without an account.',
     label: 'Get the editable holiday freeze pack',
     href: '#downloads',
     secondaryHref: '/247-noc-support',
@@ -190,7 +188,6 @@ const handover = resource({
   ],
   downloads: {
     heading: 'Editable shift handover pack',
-    body: 'Version 28 November 2026. One CSV is the Northwind night. The template CSV is blank.',
     files: [
       { href: '/downloads/shift-handover.pdf', label: 'Shift handover (PDF)' },
       { href: '/downloads/shift-handover-template.csv', label: 'Blank handover template (CSV)' },
@@ -259,7 +256,6 @@ const p1 = resource({
   ],
   cta: {
     heading: 'Download the escalation matrix',
-    body: 'The CSV is the matrix with blank contacts. Fill the names before you rely on it.',
     label: 'Download the escalation matrix',
     href: '/downloads/connectwise-p1-escalation-matrix.csv',
     secondaryHref: '/connectwise-psa-noc',
