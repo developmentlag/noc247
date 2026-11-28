@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
-import { trackFileDownload, trackGenerateLead } from '../lib/analytics';
+import { readAttribution, trackFileDownload, trackGenerateLead } from '../lib/analytics';
 import ScopingLink from './ScopingLink';
 
 const SESSION_KEY = 'noc247_asset_ok';
@@ -155,6 +155,7 @@ export default function DownloadGate({ children }) {
           leadType: 'asset',
           asset: meta.fileName,
           page: window.location.pathname,
+          attribution: readAttribution(),
         }),
       });
       const payload = await response.json().catch(() => ({}));

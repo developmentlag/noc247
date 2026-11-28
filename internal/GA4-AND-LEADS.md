@@ -9,10 +9,15 @@ This environment cannot open GA4 admin. The steps below are still to be done by 
 | Event | When | Parameters | When it must not fire |
 |---|---|---|---|
 | `page_view` | First paint and client route change | `page_path`, `page_location`, `page_title`. Email-like query values are stripped | |
-| `scoping_call_click` | Click on a link to `https://calendly.com/noc247-scoping-call/30min` or any link marked `data-scoping-call` | `link_url`, `page_path` | Not on form success |
-| `generate_lead` | The enquiry API returns success | `lead_type`: `enquiry`, `audit`, or `asset` | Not on validation failure, not on a 500, not on a second click while the first request is in flight |
-| `scoping_call_booked` | `postMessage` from origin `https://calendly.com` whose `data.event` is `calendly.event_scheduled` | `page_path` | Not inferred from a click. Other Calendly origins are ignored |
+| `generate_lead` | The contact form returns success. `lead_type=contact` on `/contact` and on every copy of that form. `lead_type=audit` on the alert-audit form. `lead_type=asset` on a gated download, with no extra parameters | Contact and audit: `lead_type`, `form_location` (path only), `page_location`, `page_referrer`, first-touch `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`. Asset: `lead_type` only | Not on validation failure, not on a 500, not on a second click while the first request is in flight. No name, email, or company |
+| `book_call_click` | Click on a Calendly link or button anywhere on a Next page, including `data-scoping-call` | `link_location` (path), `link_url`, `page_location`, `page_referrer`, first-touch UTM fields and `gclid` | Not on form success. Not inferred from a booking |
+| `schedule_call` | `postMessage` from origin `https://calendly.com` whose `data.event` is `calendly.event_scheduled` | `lead_type=calendly`, `link_location`, `page_location`, `page_referrer`, first-touch UTM fields and `gclid` | Not inferred from a click. Other origins are ignored |
+| `calendly_date_and_time_selected` | The same origin, `data.event` `calendly.date_and_time_selected`. GA4 event names cannot contain a dot, so the postMessage name is sent with underscores | `link_location`, `page_location`, first-touch UTM fields and `gclid` | Not a key event. A time selection is not a booking |
 | `file_download` | Click on `/downloads/` or `data-download`, once per file per 2 seconds | `file_name`, `file_extension`, `link_url` | A second click inside 2 seconds |
+
+First touch is stored on landing in `localStorage` and `sessionStorage` under `noc247_ft`. A later visit does not replace a value that is already stored. The same object is attached to contact, audit, and asset emails sent through `/api/send-inquiry`, in a "Source attribution" block. Empty fields are written as `(none)`.
+
+The homepage script still also sends `calendly_click` and `calendly_booking`. Those are not key events. Use `book_call_click` and `schedule_call`.
 
 No names, emails or company names are put on events or on the analytics page path. The Calendly embed and the outbound Calendly link copy `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` and `utm_term` from the landing URL when those values are short tokens. Internal links do not carry UTMs.
 
@@ -30,11 +35,11 @@ In GA4, property for `G-M3NEZ1VLBH`:
 
 1. Admin, Data streams, the web stream for www.noc247.io. Confirm the measurement ID matches. Do not add a second Google tag.
 2. Enhanced measurement. Open the gear. Uncheck File downloads. The site sends `file_download` itself. If the box stays on, each download is counted twice.
-3. Admin, Events. After a week of traffic, mark `generate_lead` and `scoping_call_booked` as key events. Do not mark `scoping_call_click` as a key event. A click is not a booking.
-4. Admin, Custom definitions, Create custom dimension. Scope: Event. Dimension name: Lead type. Event parameter: `lead_type`. Description: enquiry, audit or asset.
+3. Admin, Events. Mark these as Key events: `generate_lead`, `schedule_call`, `book_call_click`. Do not mark `calendly_date_and_time_selected`, `file_download`, `calendly_click`, or `calendly_booking`. A click is not a booking, and a selected time is not a booking. The toggle itself is only in the GA4 Admin UI. This repo cannot turn it on.
+4. Admin, Custom definitions, Create custom dimension. Scope: Event. Dimension name: Lead type. Event parameter: `lead_type`. Description: contact, audit, asset, or calendly. Add event-scoped dimensions for `form_location` and `link_location` if those reports are needed.
 5. Admin, Data filters. Create an internal traffic filter once Mihir has the office IP or a query flag the team will use. Do not invent an IP in the site code.
 6. Reports, Traffic acquisition. Add a comparison for session campaign. Keep non-brand queries in Search Console, not by stuffing brand into GA4.
-7. Do not build a key event from page views of `/contact` or from Calendly clicks.
+7. Do not build a key event from page views of `/contact`. `book_call_click` is the click key event. `schedule_call` is the booking.
 
 ## Lead tracker
 

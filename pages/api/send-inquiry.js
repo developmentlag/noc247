@@ -31,14 +31,20 @@ export default async function handler(req, res) {
   }
   recent.set(key, now);
 
-  const { name, company, email, requirement, rmm, endpoints, intent, asset, page, leadType, qa } = parsed.value;
+  const { name, company, email, requirement, rmm, endpoints, intent, asset, page, leadType, attribution, qa } = parsed.value;
   const safeCompany = company.replace(/[\r\n]/g, ' ');
+  const sourceLines = ['Source attribution:'].concat(
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'].map(
+      (key) => `${key}: ${attribution[key] || '(none)'}`
+    )
+  );
   const emailText = [
     qa ? 'QA: this message was marked as a test. Do not treat it as a prospect.' : '',
     `Lead type: ${leadType}`,
     asset ? `Asset: ${asset}` : '',
     page ? `Page: ${page}` : '',
     intent ? `Intent: ${intent}` : '',
+    ...sourceLines,
     `Name: ${name || '(not given)'}`,
     `Company: ${safeCompany}`,
     `Email: ${email}`,

@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import {
+  calendlyPostMessageKind,
+  captureLandingAttribution,
   isCalendlyHref,
-  isCalendlyMessage,
+  trackBookCallClick,
+  trackCalendlyTimeSelected,
   trackFileDownload,
   trackPageView,
-  trackScopingCallBooked,
-  trackScopingCallClick,
+  trackScheduleCall,
 } from '../lib/analytics';
 
 function fileParts(href) {
@@ -25,7 +27,12 @@ export default function Analytics() {
   const router = useRouter();
 
   useEffect(() => {
+    captureLandingAttribution();
+  }, []);
+
+  useEffect(() => {
     const send = (url) => {
+      captureLandingAttribution();
       window.setTimeout(() => trackPageView(url), 0);
     };
     send(router.asPath);
@@ -36,11 +43,11 @@ export default function Analytics() {
 
   useEffect(() => {
     const onClick = (event) => {
-      const anchor = event.target && event.target.closest ? event.target.closest('a') : null;
+      const anchor = event.target && event.target.closest ? event.target.closest('a,button') : null;
       if (!anchor) return;
       const href = anchor.getAttribute('href') || '';
       if (anchor.dataset.scopingCall === 'true' || isCalendlyHref(href)) {
-        trackScopingCallClick(isCalendlyHref(href) ? href : undefined);
+        trackBookCallClick(isCalendlyHref(href) ? href : undefined);
       }
       if (anchor.dataset.download === 'true' || /\/downloads\//.test(href)) {
         const file = fileParts(href);
@@ -49,7 +56,9 @@ export default function Analytics() {
     };
 
     const onMessage = (event) => {
-      if (isCalendlyMessage(event)) trackScopingCallBooked();
+      const kind = calendlyPostMessageKind(event);
+      if (kind === 'scheduled') trackScheduleCall();
+      if (kind === 'time_selected') trackCalendlyTimeSelected();
     };
 
     document.addEventListener('click', onClick);

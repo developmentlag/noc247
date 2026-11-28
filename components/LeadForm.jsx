@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { trackGenerateLead } from '../lib/analytics';
+import { readAttribution, trackContactLead, trackGenerateLead } from '../lib/analytics';
 import ScopingLink from './ScopingLink';
 
 const INITIAL = {
@@ -63,13 +63,16 @@ export default function LeadForm({
           website: fields.website,
           intent,
           leadType,
+          page: window.location.pathname,
+          attribution: readAttribution(),
         }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(payload.error || 'We could not send your message. Please try again.');
       }
-      trackGenerateLead(leadType);
+      if (leadType === 'audit') trackGenerateLead('audit');
+      else trackContactLead();
       setStatus('sent');
       setFields(INITIAL);
     } catch (err) {
