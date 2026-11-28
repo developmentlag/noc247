@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const COLUMNS = [
   {
-    title: 'NOC services',
+    title: 'NOC Services',
     links: [
       ['/managed-noc-services-for-msps', 'Managed NOC services'],
       ['/white-label-noc-services', 'White-label NOC'],
@@ -15,7 +15,7 @@ const COLUMNS = [
     ],
   },
   {
-    title: 'Tools and coverage',
+    title: 'Tools and Coverage',
     links: [
       ['/rmm-integrations', 'RMM and PSA hub'],
       ['/ninjaone-noc', 'NinjaOne'],
@@ -24,10 +24,6 @@ const COLUMNS = [
       ['/connectwise-psa-noc', 'ConnectWise PSA'],
       ['/halo-psa-noc', 'HaloPSA'],
       ['/servicenow-noc-support', 'ServiceNow'],
-      ['/noc-services-for-msps-uk', 'United Kingdom'],
-      ['/noc-services-for-msps-us', 'United States'],
-      ['/noc-services-for-msps-australia-new-zealand', 'Australia and New Zealand'],
-      ['/noc-services-for-msps-singapore', 'Singapore'],
       ['/enterprise-noc-services', 'Enterprise IT'],
     ],
   },
@@ -44,6 +40,13 @@ const COLUMNS = [
       ['/blog/what-is-a-noc', 'What is a NOC?'],
       ['/blog/l1-l2-l3-it-support', 'L1, L2 and L3'],
       ['/blog/cost-to-build-24x7-noc', 'In-house NOC cost'],
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['/', 'Home'],
+      ['/blog', 'Insights & Articles'],
       ['/msp-lead-generation', 'MSP lead generation'],
       ['/about', 'About'],
       ['/contact', 'Contact'],
@@ -51,32 +54,67 @@ const COLUMNS = [
   },
 ];
 
+function Arrow() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 text-brand-300" aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="mt-20 border-t border-brand-100 bg-brand-50/40" role="contentinfo">
       <div className="container mx-auto px-4 py-14 md:px-8">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-3">
-            <p className="font-display text-2xl font-semibold text-brand-700">NOC247</p>
-            <p className="mt-4 text-sm leading-6 text-brand-600">
-              White-label NOC support for MSPs. Engineers are based in Mumbai. The work runs in your RMM and PSA, under your brand.
+          <div className="md:col-span-4">
+            <div className="flex items-center gap-2">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-700 font-display text-lg text-white shadow-card">N</span>
+              <span className="font-display text-2xl font-semibold text-brand-700">NOC247</span>
+            </div>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-brand-500">
+              White-label, 24×7 managed NOC services for MSPs in the US, UK, Australia, New Zealand and Singapore. We staff the overnight shifts so your team can sleep — your brand, your tools, your clients.
             </p>
-            <address className="mt-4 not-italic text-sm leading-6 text-brand-600">
-              2nd Floor, Awfis, Kalpataru Prime<br />
-              Wagle Industrial Estate, Thane West<br />
-              Mumbai 400604, India
-            </address>
-            <p className="mt-4 text-sm">
-              <a className="link-underline" href="mailto:hello@noc247.io">hello@noc247.io</a>
-            </p>
+            <div className="mt-6 flex items-center gap-2 text-sm text-brand-600">
+              <a className="hover:text-accent-600" href="mailto:hello@noc247.io">hello@noc247.io</a>
+            </div>
+            <div className="mt-6">
+              <Link href="/contact" className="btn-secondary inline-flex !px-4 !py-2.5 text-sm">
+                Talk to our team
+                <Arrow />
+              </Link>
+            </div>
           </div>
+          <div className="md:col-span-8">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-400">Serving</h2>
+            <ul className="mt-4 space-y-2 text-sm text-brand-600">
+              <li>Managed Service Providers</li>
+              <li><Link href="/noc-services-for-msps-us" className="hover:text-accent-600">United States</Link></li>
+              <li><Link href="/noc-services-for-msps-uk" className="hover:text-accent-600">United Kingdom</Link></li>
+              <li><Link href="/noc-services-for-msps-australia-new-zealand" className="hover:text-accent-600">Australia</Link></li>
+              <li><Link href="/noc-services-for-msps-australia-new-zealand" className="hover:text-accent-600">New Zealand</Link></li>
+              <li><Link href="/noc-services-for-msps-singapore" className="hover:text-accent-600">Singapore</Link></li>
+              <li>Remote-first follow-the-sun</li>
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-2" aria-label="Trust badges">
+              <span className="rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-medium text-brand-500">24×7 Coverage</span>
+              <span className="rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-medium text-brand-500">White-Label</span>
+              <span className="rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-medium text-brand-500">US, UK, ANZ &amp; SG MSPs</span>
+            </div>
+          </div>
+        </div>
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
           {COLUMNS.map((column) => (
-            <div key={column.title} className="md:col-span-3">
+            <div key={column.title}>
               <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-400">{column.title}</h2>
               <ul className="mt-4 space-y-2 text-sm">
                 {column.links.map(([href, label]) => (
                   <li key={href}>
-                    <Link href={href} className="text-brand-700 hover:text-accent-600">{label}</Link>
+                    <Link href={href} className="inline-flex items-center gap-1.5 py-1 text-brand-700 transition hover:text-accent-600">
+                      <Arrow />
+                      {label}
+                    </Link>
                   </li>
                 ))}
               </ul>

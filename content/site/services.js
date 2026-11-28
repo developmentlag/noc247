@@ -258,7 +258,7 @@ const cover = {
     {
       heading: 'Morning handover',
       paragraphs: [
-        'The handover is a ticket update, not a separate spreadsheet your team has to chase. It names open work, impact, what was tried, the owner, and the next action. The checklist fields are on the shift handover page.',
+        'The handover is a ticket update, not a separate spreadsheet your team has to chase. It names open work, impact, what was tried, the owner, and the next action. The checklist fields are on the shift handover page. The local clock is the one on the regional page: [United States](/noc-services-for-msps-us), [United Kingdom](/noc-services-for-msps-uk), [Australia and New Zealand](/noc-services-for-msps-australia-new-zealand), [Singapore](/noc-services-for-msps-singapore).',
       ],
     },
   ],
