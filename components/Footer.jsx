@@ -86,7 +86,7 @@ export default function Footer() {
               </Link>
             </div>
           </div>
-          <div className="md:col-span-8">
+          <div className="md:col-span-5">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-400">Serving</h2>
             <ul className="mt-4 space-y-2 text-sm text-brand-600">
               <li>Managed Service Providers</li>
