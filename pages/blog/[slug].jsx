@@ -123,7 +123,7 @@ export default function BlogPostPage({ blog }) {
         />
       </Head>
 
-      <div className="flex min-h-screen flex-col bg-white text-brand-700 antialiased font-sans">
+      <div id="top" className="flex min-h-screen flex-col bg-white text-brand-700 antialiased font-sans">
         <Header activePath="/blog" />
 
         <main id="main" className="flex-1">

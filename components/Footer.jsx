@@ -121,9 +121,25 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <p className="mt-12 border-t border-brand-100 pt-6 text-xs text-brand-400">
-          © {new Date().getFullYear()} NOC247. Coverage, holidays and response targets are the ones written on your quote.
-        </p>
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-brand-100 pt-6 text-xs text-brand-400 md:flex-row md:items-center">
+          <p>© {new Date().getFullYear()} NOC247. All rights reserved. — White-label NOC for MSPs.</p>
+          <div className="flex gap-5">
+            <a href="#top" className="hover:text-accent-600">Back to top</a>
+          </div>
+        </div>
+        <div className="mt-10 flex justify-center">
+          <div className="w-full rounded-2xl bg-brand-800 px-6 py-6 sm:px-10">
+            <img
+              src="/certifications.png"
+              alt="ISO 27001 certified · Startup India recognised · GDPR compliant"
+              width="1020"
+              height="180"
+              loading="lazy"
+              decoding="async"
+              className="mx-auto h-auto w-full max-w-[540px]"
+            />
+          </div>
+        </div>
       </div>
     </footer>
   );
