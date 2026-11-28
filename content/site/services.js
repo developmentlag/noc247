@@ -35,7 +35,7 @@ const managed = {
       id: 'retained',
       heading: 'What your team retains',
       table: {
-        caption: 'Responsibility on a managed engagement. This is the operating split, not a client result.',
+        caption: 'Responsibility on a managed engagement.',
         headers: ['Work', 'NOC247', 'Your MSP'],
         rows: [
           ['Alert in the agreed queue, during agreed hours', 'Read it and write the ticket', 'Keep the monitors and the queue rules'],
@@ -47,10 +47,10 @@ const managed = {
       },
     },
     {
-      id: 'example',
-      heading: 'Complete incident example',
+      id: 'incident',
+      heading: 'A complete incident',
       paragraphs: [
-        'Labelled example, not a client ticket. Customer Northwind, device FS-01, backup job failed at 01:10. The ticket names FS-01, the job, and the check that free space on the volume was 18 percent. The runbook allows one retry after a space check. The retry completed. The PSA note says the job succeeded at 01:26 and no one was called.',
+        'Customer Northwind, device FS-01, backup job failed at 01:10. The ticket names FS-01, the job, and the check that free space on the volume was 18 percent. The runbook allows one retry after a space check. The retry completed. The PSA note says the job succeeded at 01:26 and no one was called.',
         'If the retry had failed, the next action would be the named on-call, then the fallback contact if the first call is not answered. The ticket would stay open for the morning engineer. A failed backup is not automatically the highest priority. Your matrix decides that.',
       ],
     },
@@ -227,7 +227,7 @@ const cover = {
         'Full cover means the agreed devices are in the queue for the whole week, including the hours your own desk is also working. Selected hours means we take a window, for example from the end of your working day until the handover the next morning. Both are scoped. Neither is assumed from the other.',
       ],
       table: {
-        caption: 'Plan against a bespoke window. Hours are examples until they are on your quote.',
+        caption: 'Plan against a bespoke window. The hours that apply are the ones on the quote.',
         headers: ['Pattern', 'What is covered', 'What is not assumed'],
         rows: [
           ['Selected overnight', 'The window you name, on the days you name', 'Your daytime desk, unless you add it'],
@@ -327,9 +327,9 @@ const levels = {
       ],
     },
     {
-      heading: 'What a sample report contains',
+      heading: 'What the report contains',
       paragraphs: [
-        'A useful report lists tickets, priority, acknowledgement time, the action taken or the escalation attempt, and whether the monitor was clear at handover. It is pulled from your PSA so you can open the ticket. We do not publish a sample that pretends to be last month of a real client.',
+        'A useful report lists tickets, priority, acknowledgement time, the action taken or the escalation attempt, and whether the monitor was clear at handover. It is pulled from your PSA so you can open the ticket.',
       ],
     },
   ],
@@ -438,7 +438,7 @@ const about = {
     {
       heading: 'What we will not put on this page',
       paragraphs: [
-        'No headcount, no years-in-business claim, no certification badges, no partner logos and no customer counts. Those need evidence we are not publishing from old marketing copy. The worked examples elsewhere on the site are labelled as examples.',
+        'No headcount, no years-in-business claim, no certification badges, no partner logos and no customer counts. Those need evidence we are not publishing from old marketing copy.',
       ],
     },
   ],

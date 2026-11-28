@@ -62,7 +62,7 @@ export default function CoverageCalculator() {
     <form className="rounded-3xl border border-brand-100 bg-white p-6 shadow-card" onSubmit={(event) => event.preventDefault()}>
       <h2 className="font-display text-2xl text-brand-700">Coverage arithmetic</h2>
       <p className="mt-3 text-sm leading-6 text-brand-600">
-        Enter your own rates. The result is an in-house staffing illustration. It is not a NOC247 price and it does not calculate a saving.
+        Enter your own rates. The result is the in-house staffing arithmetic for the window you entered. It is not a NOC247 price and it does not calculate a saving.
       </p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium text-brand-700">Hours to cover each week
@@ -116,7 +116,7 @@ export default function CoverageCalculator() {
 
       {result && !result.message ? (
         <div className="mt-6 rounded-2xl border border-brand-100 bg-brand-50/50 p-5 text-sm leading-6 text-brand-700" role="status" id="assumptions">
-          <p className="font-semibold">Illustration, using the inputs above</p>
+          <p className="font-semibold">Result, using the inputs above</p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>If every paid hour sat on the queue, this window needs {result.bareFte} FTE. A 168-hour week and a 40-hour seat is 4.2 FTE.</li>
             <li>With the availability percent you entered, the same window needs {result.fte} FTE. At 80 percent, 168 / (40 x 0.8) = 5.25 FTE.</li>

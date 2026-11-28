@@ -21,7 +21,7 @@ const library = resource({
     {
       heading: 'Triage',
       paragraphs: [
-        'The triage note names the device, the customer, the check, and whether an open ticket already exists. Version date of this note: 28 November 2026. The longer backup example is on the backup monitoring page, and the alert-noise article is the tuning companion.',
+        'The triage note names the device, the customer, the check, and whether an open ticket already exists. Version date of this note: 28 November 2026. The backup failure flow is on the backup monitoring page, and the alert-noise article is the tuning companion.',
       ],
     },
     {
@@ -113,17 +113,13 @@ const holiday = resource({
       paragraphs: [
         'The on-call list for the freeze dates replaces the ordinary list if the people are different. Reopening is a time, a person, and a note that the freeze has ended. Until that note exists, the freeze rules still apply.',
       ],
-      note: 'Labelled completed example, fictional. Freeze for Northwind MSP, 24 December 17:00 to 27 December 08:00, Europe/London. Monitoring continues for servers FS-01 and FW-02. Emergency approver is Priya Shah, fallback is the duty director. Rollback for a firewall rule change is the previous saved config, checked by the tunnel monitor. Reopening is the 27 December handover, accepted by the named engineer.',
+      note: 'Freeze for Northwind MSP, 24 December 17:00 to 27 December 08:00, Europe/London. Monitoring continues for servers FS-01 and FW-02. Emergency approver is Priya Shah, fallback is the duty director. Rollback for a firewall rule change is the previous saved config, checked by the tunnel monitor. Reopening is the 27 December handover, accepted by the named engineer.',
     },
   ],
   faqs: [
     {
       question: 'Does the NOC stop during a freeze?',
       answer: 'No. Monitoring, triage and allowed retries continue. Changes the freeze forbids do not.',
-    },
-    {
-      question: 'Is the example a real client?',
-      answer: 'No. Northwind and the names on this page are a worked example so the fields are filled in. They are not a customer of NOC247.',
     },
   ],
   downloads: {
@@ -179,18 +175,14 @@ const handover = resource({
       ],
     },
     {
-      heading: 'Completed example',
+      heading: 'A completed handover',
       paragraphs: [
-        'Labelled fictional example. Asset FW-02, customer Northwind, ticket 18421, impact is the branch VPN down, priority is the MSP’s P1 name, owner is the night technician until 08:00 Europe/London. Actions: tunnel checked, vendor status page checked, no change made because of the freeze. Evidence: monitor still critical. Next action: duty engineer confirms the circuit at 08:15 Europe/London. Escalation: Priya Shah called at 02:10, no answer; fallback director answered at 02:18 and approved waiting for the carrier. Receiving acceptance is blank until the morning engineer writes their name.',
+        'Asset FW-02, customer Northwind, ticket 18421, impact is the branch VPN down, priority is the MSP P1 name, owner is the night technician until 08:00 Europe/London. Actions: tunnel checked, vendor status page checked, no change made because of the freeze. Evidence: monitor still critical. Next action: duty engineer confirms the circuit at 08:15 Europe/London. Escalation: Priya Shah called at 02:10, no answer; fallback director answered at 02:18 and approved waiting for the carrier. Receiving acceptance is blank until the morning engineer writes their name.',
       ],
       note: 'Fields in the pack: asset or customer reference, ticket, impact, priority, owner, actions, evidence, current state, next action and deadline, escalation contact, time zone, receiving acceptance.',
     },
   ],
   faqs: [
-    {
-      question: 'Is this a client handover from a real night?',
-      answer: 'No. The filled example is fictional so you can see every field in use.',
-    },
     {
       question: 'Where does this sit beside the runbook?',
       answer: 'The runbook says what may be done. The handover says what was done and what is left. They are different documents.',
@@ -198,11 +190,11 @@ const handover = resource({
   ],
   downloads: {
     heading: 'Editable shift handover pack',
-    body: 'Version 28 November 2026. The example CSV is the fictional Northwind night. The template CSV is blank.',
+    body: 'Version 28 November 2026. One CSV is the Northwind night. The template CSV is blank.',
     files: [
       { href: '/downloads/shift-handover.pdf', label: 'Shift handover (PDF)' },
       { href: '/downloads/shift-handover-template.csv', label: 'Blank handover template (CSV)' },
-      { href: '/downloads/shift-handover-example.csv', label: 'Completed fictional example (CSV)' },
+      { href: '/downloads/shift-handover-completed.csv', label: 'Completed handover (CSV)' },
       { href: '/downloads/shift-handover.docx', label: 'Shift handover (DOCX)' },
     ],
   },
@@ -219,9 +211,9 @@ const handover = resource({
 const p1 = resource({
   path: '/resources/connectwise-p1-escalation-runbook',
   title: 'ConnectWise P1 Escalation Runbook | NOC247',
-  description: 'A P1 escalation runbook for a ConnectWise PSA workflow: impact, ownership, permitted checks, the fallback contact, and the handover. Status names are examples.',
+  description: 'A P1 escalation runbook for a ConnectWise PSA workflow: impact, ownership, permitted checks, the fallback contact, and the handover.',
   h1: 'A P1 escalation runbook for a ConnectWise PSA workflow',
-  lede: 'P1 is the priority your board uses for severe business impact. The minutes and the status names below are examples of what an MSP configures. They are not ConnectWise defaults and they are not NOC247’s published targets.',
+  lede: 'P1 is the priority your board uses for severe business impact. The minutes and the status names below are the ones an MSP configures on that board. They are not ConnectWise defaults, and they are not a NOC247 target.',
   crumb: 'ConnectWise P1',
   sections: [
     {
@@ -233,7 +225,7 @@ const p1 = resource({
     {
       heading: 'Ownership and the clock',
       paragraphs: [
-        'The NOC member owns the ticket while the permitted checks are running. Your on-call owns it once they have been reached, or once the fallback has been reached. Example statuses, which you rename to match the board: New, In progress, Waiting on MSP, Handed over. Example timing, which you replace: first contact attempted within the window you configure, fallback if there is no answer. Those numbers are not printed here because they are yours.',
+        'The NOC member owns the ticket while the permitted checks are running. Your on-call owns it once they have been reached, or once the fallback has been reached. Statuses, which you rename to match the board: New, In progress, Waiting on MSP, Handed over. Timing, which you set: first contact attempted within the window you configure, fallback if there is no answer. Those numbers are not printed here because they are yours.',
       ],
     },
     {

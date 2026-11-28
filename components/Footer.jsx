@@ -44,7 +44,7 @@ const COLUMNS = [
       ['/blog/what-is-a-noc', 'What is a NOC?'],
       ['/blog/l1-l2-l3-it-support', 'L1, L2 and L3'],
       ['/blog/cost-to-build-24x7-noc', 'In-house NOC cost'],
-      ['/case-studies', 'Worked examples'],
+      ['/case-studies', 'Case studies'],
       ['/msp-lead-generation', 'MSP lead generation'],
       ['/about', 'About'],
       ['/contact', 'Contact'],

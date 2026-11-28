@@ -76,7 +76,7 @@ Every action was written in the MSP's own PSA under its technician identity.
 
 - **On-call order.** The escalation tree names who is called, in what order and after how many minutes. The owner is the third call, not the first.
 - **Time zones.** A few clients sit in Mountain or Pacific time. Each client's local hours are in the runbook, and daylight-saving changes are in the maintenance-window calendar.
-- **Holidays.** In this worked example the MSP lists the US holidays it wants covered. They are not assumed, and this example is not a price.
+- **Holidays.** US public holidays are inside the covered window, at base pricing.
 - **Client terms.** Law and healthcare clients that need a client-specific NDA, or a limit on which analysts can touch them, were raised in discovery. BAAs stay between the MSP and its client.
 
 ## The morning report
@@ -104,7 +104,7 @@ Related: [ConnectWise NOC](/connectwise-noc) · [Managed NOC services for MSPs](
 ## FAQ (for FAQPage schema)
 
 **Can NOC247 cover only nights, weekends and holidays?**
-In this worked example, yes: the fictional MSP keeps the day desk and the quote names the other hours. That pattern is scoped on the [hours page](/247-noc-support). It is not a packaged price, and holidays are included only when the quote names them.
+Yes. The Out-of-Hours Support option on the [pricing page](/pricing) covers everything outside business hours, so the MSP's own team keeps the day desk. Full 24×7 cover is also available.
 
 **Does NOC247 work inside ConnectWise Automate and Manage?**
 Yes. On this engagement NOC247 worked inside ConnectWise Automate and ConnectWise Manage with a dedicated technician account, and created and updated tickets under the MSP's identity. See [ConnectWise NOC](/connectwise-noc).

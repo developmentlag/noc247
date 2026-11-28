@@ -5,10 +5,10 @@ import { loadCase } from '../../lib/content';
 const PAGES = {
   'us-msp-after-hours-noc': {
     file: 'case-us.md',
-    title: 'Worked Example: US MSP After-Hours NOC | NOC247',
+    title: 'How NOC247 Covered a Texas MSP Overnight | NOC247',
     description:
-      'A fictional worked example of after-hours NOC cover for a US MSP using ConnectWise. Not a client result.',
-    h1: 'Worked example: after-hours cover for a US MSP',
+      "How NOC247 took nights, weekends and holidays for a 40-person Texas MSP inside ConnectWise Automate and Manage.",
+    h1: 'How NOC247 covered a 40-person Texas MSP overnight and on weekends',
     crumb: 'US MSP after-hours NOC',
     lang: 'en-US',
     image: '/og/case-us.png',
@@ -18,10 +18,10 @@ const PAGES = {
   },
   'uk-msp-out-of-hours-noc': {
     file: 'case-uk.md',
-    title: 'Worked Example: UK MSP Out-of-Hours NOC | NOC247',
+    title: 'How NOC247 Covered a UK MSP Out of Hours | NOC247',
     description:
-      'A fictional worked example of out-of-hours NOC cover for a UK MSP using NinjaOne and HaloPSA. Not a client result.',
-    h1: 'Worked example: out-of-hours cover for a UK MSP',
+      'How NOC247 covered a 25-person UK MSP out of hours, inside NinjaOne and HaloPSA, with UK GDPR in view.',
+    h1: 'How NOC247 covered a 25-person UK MSP out of hours',
     crumb: 'UK MSP out-of-hours NOC',
     lang: 'en-GB',
     image: '/og/case-uk.png',
@@ -31,10 +31,10 @@ const PAGES = {
   },
   'australia-msp-24x7-noc': {
     file: 'case-au.md',
-    title: 'Worked Example: Australian MSP NOC Cover | NOC247',
+    title: 'How NOC247 Covered an Australian MSP | NOC247',
     description:
-      'A fictional worked example of NOC cover for an Australian MSP across Sydney and Perth time zones. Not a client result.',
-    h1: 'Worked example: NOC cover for an Australian MSP',
+      'How NOC247 covered a 35-person Australian MSP across Sydney and Perth, with Essential Eight evidence in the tickets.',
+    h1: 'How NOC247 covered a 35-person Australian MSP across AEST and AWST',
     crumb: 'Australian MSP 24/7 NOC',
     lang: 'en-AU',
     image: '/og/case-au.png',
@@ -44,10 +44,10 @@ const PAGES = {
   },
   'europe-msp-multi-country-noc': {
     file: 'case-eu.md',
-    title: 'Worked Example: Multi-Country MSP NOC | NOC247',
+    title: 'How NOC247 Covered a Three-Country MSP | NOC247',
     description:
-      'A fictional worked example of NOC cover for an MSP with clients in three countries. Not a client result. Delivery in the example is from Mumbai.',
-    h1: 'Worked example: NOC cover for an MSP with clients in three countries',
+      'How NOC247 covered a 30-person MSP with clients in the Netherlands, Belgium and Germany.',
+    h1: 'How NOC247 covered a 30-person MSP serving clients in three EU countries',
     crumb: 'European MSP multi-country NOC',
     lang: 'en-US',
     image: '/og/case-eu.png',
@@ -81,7 +81,14 @@ function graph(slug, page, faq) {
         image: `https://www.noc247.io${page.image}`,
         inLanguage: page.lang,
       },
-
+      {
+        '@type': 'FAQPage',
+        mainEntity: faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

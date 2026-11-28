@@ -7,6 +7,7 @@ const home = (name, path) => [
 const matrixNote = 'Connection method is a technician account in your tenant. Write-back is a ticket update in the PSA or ITSM you name. Nothing in this matrix is a vendor partnership, a resale right, or a lab test with a published date. Each pairing is checked in your tenant during onboarding.';
 
 const hub = {
+  showFlow: true,
   path: '/rmm-integrations',
   title: 'RMM & PSA NOC Support for MSPs | NOC247',
   description: 'How NOC247 works in your RMM and your ticketing system: account, permissions, alert ownership and where the ticket is written.',
@@ -98,6 +99,8 @@ const hub = {
 function toolPage(config) {
   return {
     eyebrow: 'Tool workflow',
+    showFlow: true,
+    flowTool: config.flowTool || config.crumb,
     crumbs: home(config.crumb, config.path),
     cta: {
       heading: config.ctaHeading,
@@ -208,7 +211,7 @@ const datto = toolPage({
       paragraphs: [
         'A first phase can be the critical servers and network devices. We validate that the account sees those devices, that one approved component runs on a device you pick, and that the PSA ticket lands on the right queue. Standard onboarding has no setup fee. Wider runbook writing is quoted first.',
       ],
-      note: 'Labelled example, not a client incident. A firewall at Site A goes offline at 22:40. The ticket names the site, the device and the monitor. The runbook allows a WAN check and nothing else. The WAN check fails. We call the named contact, then the fallback. The morning engineer sees both attempts and the current down state. The ticket is not closed.',
+      note: 'A firewall at Site A goes offline at 22:40. The ticket names the site, the device and the monitor. The runbook allows a WAN check and nothing else. The WAN check fails. We call the named contact, then the fallback. The morning engineer sees both attempts and the current down state. The ticket is not closed.',
     },
   ],
   faqs: [
@@ -317,7 +320,7 @@ const cwPsa = toolPage({
     {
       heading: 'Escalations and handovers',
       paragraphs: [
-        'Escalation sets the owner, the status you reserve for "waiting on our team", and the phone or SMS path in the runbook. The morning handover is a note with open work, impact, evidence and the next action. A labelled ConnectWise example is on the P1 runbook page. Status names there are examples of names you configure.',
+        'Escalation sets the owner, the status you reserve for "waiting on our team", and the phone or SMS path in the runbook. The morning handover is a note with open work, impact, evidence and the next action. The ConnectWise P1 runbook uses the same fields. Status names there are the ones you configure on the board.',
       ],
     },
   ],

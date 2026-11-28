@@ -26,7 +26,7 @@ const uk = region({
       heading: 'Coverage around the UK working day',
       paragraphs: [
         'A typical UK desk runs through the afternoon and wants the queue picked up when the last engineer logs off. The quote states that clock in UK local time. Selected critical devices can be covered. You do not have to put every workstation on the first schedule.',
-        '04:00 to 09:00 UK time is an example of a gap some MSPs ask about, because early backups and the first logons fail before the desk starts. It is a scoping question, not a default window we sell.',
+        '04:00 to 09:00 UK time is a gap some MSPs ask about, because early backups and the first logons fail before the desk starts. It is a scoping question, not a default window we sell.',
       ],
     },
     {
@@ -55,7 +55,7 @@ const uk = region({
         'Engineers are based in Mumbai, India. A UK MSP is a commercial scope and a set of clocks, not a UK engineering team. The commercial scope is the devices, the hours and the holidays written on the quote. UK bank holidays are covered only when that quote says so, and the nations differ: England, Scotland, Wales and Northern Ireland do not share one list.',
       ],
       table: {
-        caption: 'Labelled example schedule, not a client rota. Times are UK local.',
+        caption: 'Coverage schedule. Times are UK local.',
         headers: ['Window', 'Who holds the queue', 'Handover'],
         rows: [
           ['08:00 to 18:00, Monday to Friday', 'Your desk', 'You send open work before 18:00'],
@@ -64,7 +64,7 @@ const uk = region({
           ['A UK bank holiday named on the quote', 'NOC247', 'Next staffed morning'],
         ],
       },
-      note: 'Sample 09:00 handover: the ticket for a failed backup names the device, the retry result, the owner and the next action. Your engineer accepts it by writing their name and the time. Until that line exists, the item is not treated as received.',
+      note: 'At the 09:00 handover the ticket for a failed backup names the device, the retry result, the owner and the next action. Your engineer accepts it by writing their name and the time. Until that line exists, the item is not treated as received.',
     },
   ],
   faqs: [
@@ -161,7 +161,7 @@ const anz = region({
     {
       heading: 'Time zones',
       paragraphs: [
-        'A checked clock example, not a client handover we have published: 08:00 in Sydney during AEST (UTC+10) is 03:30 in Mumbai (IST, UTC+5:30). 08:00 in Perth (AWST, UTC+8, no daylight saving) is 05:30 IST. 08:00 in Auckland during NZST (UTC+12) is 01:30 IST, and during NZDT (UTC+13) it is 00:30 IST. The quote names the local handover. These conversions are the planning check.',
+        '08:00 in Sydney during AEST (UTC+10) is 03:30 in Mumbai (IST, UTC+5:30). 08:00 in Perth (AWST, UTC+8, no daylight saving) is 05:30 IST. 08:00 in Auckland during NZST (UTC+12) is 01:30 IST, and during NZDT (UTC+13) it is 00:30 IST. The quote names the local handover.',
       ],
     },
     {

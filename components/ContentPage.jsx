@@ -4,6 +4,7 @@ import PageMeta from './PageMeta';
 import Breadcrumbs from './Breadcrumbs';
 import FaqList from './FaqList';
 import WorkflowDiagram from './WorkflowDiagram';
+import NocFlow from './NocFlow';
 import LeadForm from './LeadForm';
 import ScopingLink from './ScopingLink';
 import { Paragraphs, RichText } from './RichText';
@@ -24,6 +25,8 @@ export default function ContentPage({
   form,
   downloads,
   extra,
+  showFlow = false,
+  flowTool = '',
 }) {
   const trail = crumbs || [
     { name: 'Home', href: '/' },
@@ -46,6 +49,7 @@ export default function ContentPage({
           </div>
         </div>
       </section>
+      {showFlow ? <NocFlow tool={flowTool} /> : null}
       <section className="bg-white pb-12">
         <div className="container mx-auto px-4 md:px-8">
           <div className="mx-auto max-w-3xl">

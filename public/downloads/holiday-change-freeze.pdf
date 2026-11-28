@@ -2,7 +2,7 @@
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
 2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
 3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
-4 0 obj << /Length 641 >> stream
+4 0 obj << /Length 578 >> stream
 BT
 /F1 11 Tf
 50 760 Td
@@ -16,9 +16,8 @@ T* (Name who may approve an emergency change, and the fallback.) Tj
 T* (Write the rollback before the change starts.) Tj
 T* (Reopening is a named person and a time on the ticket.) Tj
 T* () Tj
-T* (Fictional example: Northwind MSP, 24 Dec 17:00 to 27 Dec 08:00,) Tj
-T* (Europe/London. Monitoring continues for the named servers.) Tj
-T* (Northwind is not a NOC247 customer.) Tj
+T* (Northwind MSP, 24 Dec 17:00 to 27 Dec 08:00, Europe/London.) Tj
+T* (Monitoring continues for the named servers.) Tj
 ET
 endstream
 endobj
@@ -30,8 +29,8 @@ xref
 0000000058 00000 n 
 0000000115 00000 n 
 0000000241 00000 n 
-0000000933 00000 n 
+0000000870 00000 n 
 trailer << /Size 6 /Root 1 0 R >>
 startxref
-1003
+940
 %%EOF

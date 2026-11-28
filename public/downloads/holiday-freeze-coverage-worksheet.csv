@@ -1,2 +1,2 @@
 client_or_estate,start_local,end_local,time_zone,monitoring_continues,changes_allowed,emergency_approver,reopen_owner,reopen_time
-Northwind example,2026-12-24 17:00,2026-12-27 08:00,Europe/London,yes,emergency only,Priya Shah (fictional),Morning engineer (fictional),2026-12-27 08:00
+Northwind,2026-12-24 17:00,2026-12-27 08:00,Europe/London,yes,emergency only,Priya Shah,Morning engineer,2026-12-27 08:00

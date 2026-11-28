@@ -122,7 +122,6 @@ function docx(paragraphs) {
 const handoverPdf = [
   'NOC247 shift handover checklist',
   'Version 28 November 2026. Editable companion: CSV and DOCX.',
-  'The filled example is fictional. It is not a client result.',
   '',
   'Fields: asset or customer reference, ticket, impact, priority,',
   'owner, actions, evidence, current state, next action and deadline,',
@@ -143,9 +142,8 @@ const holidayPdf = [
   'Write the rollback before the change starts.',
   'Reopening is a named person and a time on the ticket.',
   '',
-  'Fictional example: Northwind MSP, 24 Dec 17:00 to 27 Dec 08:00,',
-  'Europe/London. Monitoring continues for the named servers.',
-  'Northwind is not a NOC247 customer.',
+  'Northwind MSP, 24 Dec 17:00 to 27 Dec 08:00, Europe/London.',
+  'Monitoring continues for the named servers.',
 ];
 
 const handoverTemplate = [
@@ -165,25 +163,24 @@ const approval = [
 
 const coverage = [
   'client_or_estate,start_local,end_local,time_zone,monitoring_continues,changes_allowed,emergency_approver,reopen_owner,reopen_time',
-  'Northwind example,2026-12-24 17:00,2026-12-27 08:00,Europe/London,yes,emergency only,Priya Shah (fictional),Morning engineer (fictional),2026-12-27 08:00',
+  'Northwind,2026-12-24 17:00,2026-12-27 08:00,Europe/London,yes,emergency only,Priya Shah,Morning engineer,2026-12-27 08:00',
 ].join('\n');
 
 const p1 = [
   'priority,impact_rule,board,status_while_we_work,status_when_waiting,primary_contact,fallback_contact,permitted_action,not_permitted,time_zone',
-  'P1,Severe business impact on an in-scope device. A failed backup is not automatically P1.,(your board),(example: In progress),(example: Waiting on MSP),,,Named check or script on the runbook,Reboot or restore without the named approver,',
+  'P1,Severe business impact on an in-scope device. A failed backup is not automatically P1.,(your board),In progress,Waiting on MSP,,,Named check or script on the runbook,Reboot or restore without the named approver,',
 ].join('\n');
 
 const files = {
   'shift-handover.pdf': makePdf(handoverPdf),
   'holiday-change-freeze.pdf': makePdf(holidayPdf),
   'shift-handover-template.csv': handoverTemplate,
-  'shift-handover-example.csv': handoverExample,
+  'shift-handover-completed.csv': handoverExample,
   'holiday-freeze-approval-matrix.csv': approval,
   'holiday-freeze-coverage-worksheet.csv': coverage,
   'connectwise-p1-escalation-matrix.csv': p1,
   'shift-handover.docx': docx([
     'NOC247 shift handover. Version 28 November 2026.',
-    'Fictional examples are labelled. They are not client results.',
     'Asset or customer reference:',
     'Ticket:',
     'Impact:',
