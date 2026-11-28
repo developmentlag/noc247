@@ -32,14 +32,7 @@ function graph(faq) {
         keywords: 'White-Label NOC, Buyer guide, Checklist',
         inLanguage: 'en-US',
       },
-      {
-        '@type': 'FAQPage',
-        mainEntity: faq.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: { '@type': 'Answer', text: item.answer },
-        })),
-      },
+
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

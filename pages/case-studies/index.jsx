@@ -3,10 +3,10 @@ import PresentBody from '../../components/PresentBody';
 import { loadCaseIndex } from '../../lib/content';
 
 const PATH = '/case-studies';
-const TITLE = 'MSP NOC Case Studies: Scenarios by Region | NOC247';
+const TITLE = 'NOC Worked Examples for MSPs | NOC247';
 const DESCRIPTION =
-  'NOC case studies for US, UK, Australian and European MSPs: stack, hours, onboarding, escalation and the morning report.';
-const H1 = 'MSP NOC case studies by region';
+  'Fictional worked examples of NOC cover for MSPs. Not client results, quotes or measured outcomes.';
+const H1 = 'Worked examples of NOC cover, not client results';
 const CASES = [
   { name: 'US MSP after-hours NOC', path: '/case-studies/us-msp-after-hours-noc' },
   { name: 'UK MSP out-of-hours NOC', path: '/case-studies/uk-msp-out-of-hours-noc' },

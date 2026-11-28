@@ -78,7 +78,7 @@ The greeting, the technician name and the ticket signature were the MSP's own.
 
 - **UK GDPR.** The MSP is a processor for its clients, and NOC247 is a sub-processor where analysts can see systems that hold personal data. The data processing agreement maps to GDPR Article 28, and it was reviewed before go-live. The escalation tree names who is called if an out-of-hours alert looks like personal-data exposure, in line with Article 33.
 - **Cyber Essentials.** The scheme covers firewalls, secure configuration, user access control, malware protection and security update management, and expects critical and high-risk updates within 14 days. The certification stays the MSP's. What changed is the evidence: patch windows, failed patches and access changes each sit in a ticket with a timestamp.
-- **Bank holidays.** The runbook holds the holiday calendar for England, Scotland, Wales and Northern Ireland. UK bank holidays are covered at base pricing.
+- **Bank holidays.** In this worked example the runbook lists England, Scotland, Wales and Northern Ireland separately. A bank holiday is in scope only when the quote names it. This example is not a price.
 - **The rota.** For a team of this size, the duty rota no longer depends on four named people staying reachable.
 
 ## The morning report
@@ -106,7 +106,7 @@ Related: [NOC services for MSPs in the UK](/noc-services-for-msps-uk) · [NinjaO
 ## FAQ (for FAQPage schema)
 
 **Does NOC247 cover UK bank holidays?**
-Yes. UK bank holidays, including the Scottish, Welsh and Northern Irish ones, are covered at base pricing, and the holiday calendar is written into the runbook.
+Only the holidays named on a quote. England, Scotland, Wales and Northern Ireland do not share one list. This worked example is not a promise that every bank holiday is included.
 
 **Will NOC247 work inside NinjaOne and HaloPSA?**
 Yes. On this engagement NOC247 worked inside the MSP's own NinjaOne tenant and wrote tickets into HaloPSA under the MSP's ticket display name. See [NinjaOne NOC](/ninjaone-noc).

@@ -1,4 +1,11 @@
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const { validateInquiry } = require('../../lib/inquiry');
+
+const recent = new Map();
+const DEDUPE_MS = 15000;
+
+function fingerprint(value) {
+  return [value.email, value.company, value.intent, value.requirement].join('|').toLowerCase();
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -6,24 +13,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, company, email, rmm, endpoints, message = '', intent = '' } = req.body || {};
-  const fields = [name, company, email, rmm, endpoints, message];
-  if (
-    fields.some((value) => typeof value !== 'string') ||
-    !name.trim() ||
-    name.length > 120 ||
-    !company.trim() ||
-    company.length > 200 ||
-    !EMAIL_PATTERN.test(email.trim()) ||
-    email.length > 254 ||
-    !rmm.trim() ||
-    rmm.length > 100 ||
-    !endpoints.trim() ||
-    endpoints.length > 100 ||
-    message.length > 5000 ||
-    (intent && (typeof intent !== 'string' || intent.length > 80))
-  ) {
-    return res.status(400).json({ error: 'Please check the form details and try again.' });
+  const parsed = validateInquiry(req.body || {});
+  if (!parsed.ok) {
+    return res.status(400).json({ error: 'Please check the form details and try again.', fields: parsed.errors });
   }
 
   const { RESEND_API_KEY, RESEND_FROM_EMAIL } = process.env;
@@ -32,17 +24,36 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'We could not send your message. Please try again later.' });
   }
 
-  const safeCompany = company.trim().replace(/[\r\n]/g, ' ');
+  const key = fingerprint(parsed.value);
+  const now = Date.now();
+  if (recent.get(key) && now - recent.get(key) < DEDUPE_MS) {
+    return res.status(200).json({ success: true, duplicate: true });
+  }
+  recent.set(key, now);
+
+  const { name, company, email, requirement, rmm, endpoints, intent, leadType, qa } = parsed.value;
+  const safeCompany = company.replace(/[\r\n]/g, ' ');
   const emailText = [
-    `Name: ${name.trim()}`,
+    qa ? 'QA: this message was marked as a test. Do not treat it as a prospect.' : '',
+    `Lead type: ${leadType}`,
+    intent ? `Intent: ${intent}` : '',
+    `Name: ${name || '(not given)'}`,
     `Company: ${safeCompany}`,
-    `Email: ${email.trim()}`,
-    `RMM: ${rmm.trim()}`,
-    `Endpoints: ${endpoints.trim()}`,
+    `Email: ${email}`,
+    `RMM or ITSM: ${rmm || '(not given)'}`,
+    `Scope note: ${endpoints || '(not given)'}`,
     '',
-    'Message:',
-    message.trim() || '—',
-  ].join('\n');
+    'Requirement:',
+    requirement,
+  ]
+    .filter((line) => line !== '')
+    .join('\n');
+
+  const subjects = {
+    audit: `NOC247 alert audit request - ${safeCompany}`,
+    asset: `NOC247 template request - ${safeCompany}`,
+    enquiry: `NOC247 website inquiry - ${safeCompany}`,
+  };
 
   try {
     const resendResponse = await fetch('https://api.resend.com/emails', {
@@ -54,23 +65,22 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         from: RESEND_FROM_EMAIL,
         to: ['hello@noc247.io'],
-        reply_to: email.trim(),
-        subject:
-          intent === 'alert_audit'
-            ? `NOC247 alert audit request — ${safeCompany}`
-            : `NOC247 website inquiry — ${safeCompany}`,
+        reply_to: email,
+        subject: `${qa ? '[QA] ' : ''}${subjects[leadType] || subjects.enquiry}`,
         text: emailText,
       }),
     });
 
     if (!resendResponse.ok) {
+      recent.delete(key);
       console.error(`[Inquiry API] Resend returned status ${resendResponse.status}`);
       return res.status(502).json({ error: 'We could not send your message. Please try again later.' });
     }
 
     return res.status(200).json({ success: true });
   } catch (error) {
-    console.error('[Inquiry API] Resend request failed:', error);
+    recent.delete(key);
+    console.error('[Inquiry API] Resend request failed');
     return res.status(502).json({ error: 'We could not send your message. Please try again later.' });
   }
 }

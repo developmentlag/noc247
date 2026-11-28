@@ -29,14 +29,7 @@ function graph(faq) {
           logo: { '@type': 'ImageObject', url: 'https://www.noc247.io/logo.png' },
         },
       },
-      {
-        '@type': 'FAQPage',
-        mainEntity: faq.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: { '@type': 'Answer', text: item.answer },
-        })),
-      },
+
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

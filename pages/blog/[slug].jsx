@@ -95,7 +95,7 @@ export default function BlogPostPage({ blog }) {
         <title>{pageTitle}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content={process.env.NEXT_PUBLIC_ROBOTS || 'index, follow'} />
 
         {/* Open Graph */}
         <meta property="og:type" content="article" />
@@ -218,7 +218,7 @@ export default function BlogPostPage({ blog }) {
                     Looking for 24×7 NOC coverage for your MSP?
                   </h3>
                   <p className="mt-2 text-sm text-brand-600 leading-relaxed">
-                    NOC247 monitors, triages, and resolves alerts inside your RMM around the clock under your brand. Book a 30-minute scoping call to get started.
+                    NOC247 triages alerts, follows the approved runbook and updates your PSA under your brand. Hours and devices are the ones on the quote.
                   </p>
                   <p className="mt-3 text-sm leading-7 text-brand-600">
                     The full service is{' '}
@@ -231,11 +231,20 @@ export default function BlogPostPage({ blog }) {
                         {' '}
                         If the queue is the problem, start with the{' '}
                         <Link href="/free-alert-audit" className="link-underline">
-                          free after-hours alert audit
+                          after-hours alert audit
+                        </Link>
+                        , then read{' '}
+                        <Link href="/msp-backup-monitoring" className="link-underline">
+                          how a failed backup is triaged
                         </Link>
                         {' '}
-                        <Link href="/msp-backup-monitoring" className="link-underline">
-                          how NOC247 triages overnight backup failures
+                        and the{' '}
+                        <Link href="/resources/msp-shift-handover-checklist" className="link-underline">
+                          shift handover checklist
+                        </Link>
+                        . The tool map is the{' '}
+                        <Link href="/rmm-integrations" className="link-underline">
+                          RMM and PSA hub
                         </Link>
                         .
                       </>

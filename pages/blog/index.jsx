@@ -10,14 +10,14 @@ import { fetchAllBlogs } from '../../lib/github';
 export default function BlogIndexPage({ blogs = [] }) {
   const pageTitle = 'NOC & MSP Operations Insights | NOC247';
   const pageDescription =
-    'Practical writing on NOC operations for MSPs — alert tuning, support tiers, RMM platforms, and the economics of outsourcing overnight coverage.';
+    'Practical writing on NOC operations for MSPs: alert tuning, support tiers, RMM platforms, and the cost of covering the hours your own desk is off.';
   const canonicalUrl = 'https://www.noc247.io/blog';
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     '@id': 'https://www.noc247.io/blog#blog',
-    name: 'NOC247 — NOC & MSP operations insights',
+    name: 'NOC247 insights',
     description: pageDescription,
     url: canonicalUrl,
     publisher: {
@@ -49,7 +49,7 @@ export default function BlogIndexPage({ blogs = [] }) {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <link rel="canonical" href={canonicalUrl} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content={process.env.NEXT_PUBLIC_ROBOTS || 'index, follow'} />
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
@@ -136,7 +136,7 @@ export default function BlogIndexPage({ blogs = [] }) {
                     Book a 30-minute NOC consultation.
                   </h2>
                   <p className="mt-4 max-w-xl text-brand-200 md:text-lg">
-                    No hard sell. We&#39;ll walk through your endpoint count, existing RMM stack, overnight gaps, and build a transparent go-live plan. Most MSPs are live in 7–10 business days.
+                    Bring the endpoint mix, the RMM and the hours you want covered. Onboarding length depends on access and the runbook, and it is not given as a day count here.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:items-end">

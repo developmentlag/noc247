@@ -1,0 +1,2 @@
+priority,impact_rule,board,status_while_we_work,status_when_waiting,primary_contact,fallback_contact,permitted_action,not_permitted,time_zone
+P1,Severe business impact on an in-scope device. A failed backup is not automatically P1.,(your board),(example: In progress),(example: Waiting on MSP),,,Named check or script on the runbook,Reboot or restore without the named approver,

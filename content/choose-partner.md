@@ -230,14 +230,15 @@ We would rather you check our answers than trust them. Everything below is publi
 
 | Area | What we publish | Where to check |
 |---|---|---|
-| Coverage | 24×7×365 on three overlapping shifts. Nights, weekends, US holidays and UK bank holidays are at base pricing | [24/7 NOC support](/247-noc-support), [pricing](/pricing) |
-| Response | P1 acknowledged within 5 minutes, P2 within 15, P3 within 1 hour, P4 reviewed next business day. Measured from alert to a named engineer taking action, timestamped in your PSA | [Managed NOC services](/managed-noc-services-for-msps) |
-| Tools | Works inside ConnectWise Automate and Manage, NinjaOne, Datto RMM, Kaseya VSA, Atera, N-able, Auvik, Autotask and HaloPSA, using a dedicated technician account in your own tenant | [RMM integrations](/rmm-integrations) |
-| Permissions | Runbook-based actions only. NOC247's own triage tiers: Tier 1 validates, Tier 2 applies known-good remediations, Tier 3 escalates to your engineers with a full context packet. Least-privilege accounts. These line up with permission tiers 1 to 3 above | [Managed NOC services](/managed-noc-services-for-msps), [About](/about) |
-| Escalation | To your on-call, with the steps already tried. The client relationship stays with you | [White-label NOC](/white-label-noc-services) |
-| Reporting | Monthly reports built from your PSA timestamps; every figure traces to a ticket ID | [Pricing](/pricing) |
-| Pricing | Per endpoint per month, no published rate card, a quote normally within one US or UK business day, no setup fee on standard onboarding | [Pricing](/pricing) |
-| Onboarding | Tool access, runbook mapping, monitor ingestion, shadow shifts, then go-live. Most MSPs are live in 7–10 business days | [Managed NOC services](/managed-noc-services-for-msps) |
+| Coverage | Hours, weekends and holidays are named on the quote. A holiday is not assumed. | [Hours and cover](/247-noc-support), [pricing](/pricing) |
+| Response | Clocks are defined. Minute targets are agreed per quote, not printed as a guarantee. | [Service levels](/noc-service-levels) |
+| Tools | A technician account in your tenant. Product pages name what we will not assume. No native connector claim. | [RMM and PSA hub](/rmm-integrations) |
+| Permissions | Actions on the approved runbook only. Anything else stops and escalates. | [Managed NOC](/managed-noc-services-for-msps) |
+| Escalation | Named contact, then a fallback. The client relationship stays with you. | [White-label NOC](/white-label-noc-services) |
+| Reporting | The handover is on the ticket. A report is only as good as those ticket notes. | [Shift handover](/resources/msp-shift-handover-checklist) |
+| Pricing | No public rate card. Standard onboarding has no setup fee. Further work is quoted first. | [Pricing](/pricing) |
+| Delivery | Engineers are based in Mumbai. There is no second office on the site. | [About](/about) |
+| Onboarding | Access, mapping, a check that the account works, then the agreed hours. Day counts are not published. | [Managed NOC](/managed-noc-services-for-msps) |
 
 Exit terms and contract length are agreed on the scoping call, so put the "how do we exit?" question to us like any other vendor.
 
@@ -257,10 +258,10 @@ It depends on the gap you actually have. Many MSPs start with out-of-hours cover
 Start narrow. Let them observe, acknowledge and ticket, then add pre-approved runbook actions per client, such as restarting a named service or re-running a backup job. Anything that changes configuration or reboots production servers should need an explicit approval. Write the tiers into the contract.
 
 **How long should onboarding or a pilot take?**
-A proper pilot is two to four weeks on a representative subset, with a shadow period before the NOC gets action rights. NOC247's published onboarding is 7–10 business days from signing: tool access, runbook mapping, monitor ingestion, shadow shifts, then go-live.
+Ask any vendor, including us, what the pilot actually includes. A read-only look at alerts is observation: the team writes what it would have done and does not take live actions. NOC247 does not publish a day-count for onboarding or a trial length on this page. The alert audit is one exported week, not a live trial.
 
 **How is a white-label NOC priced?**
-Usually per endpoint per month. Ask for the definition of an endpoint and for a list of exclusions such as setup, holidays and overage. NOC247 quotes per endpoint with no published rate card and no setup fee on standard onboarding. You can model your in-house alternative on the [calculator](/calculator).
+Ask for the definition of an endpoint and for exclusions such as setup, holidays and devices outside the list. NOC247 does not publish a rate card. Standard onboarding has no setup fee. Model an in-house desk with your own rates on the [calculator](/calculator). The handover checklist is a separate document: [shift handover](/resources/msp-shift-handover-checklist). Do not treat the protocol earlier on this page as that checklist.
 
 **What is the difference between a white-label NOC and building one in-house?**
 In-house gives you full control but needs several engineers to cover every hour once you allow for leave and turnover. A white-label NOC covers the hours per endpoint and leaves the client relationship with you. The [in-house versus white-label comparison](/noc-vs-in-house) sets out both.
