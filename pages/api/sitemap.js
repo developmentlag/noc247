@@ -1,5 +1,5 @@
-const { fetchAllBlogs } = require('../../lib/github');
-const { PUBLIC_ROUTES } = require('../../lib/routes');
+import { fetchAllBlogs } from '../../lib/github';
+import { PUBLIC_ROUTES } from '../../lib/routes';
 
 const LASTMOD = '2026-11-28';
 
@@ -40,7 +40,7 @@ async function generateSitemapXml() {
   return xml;
 }
 
-async function handler(req, res) {
+export default async function handler(req, res) {
   try {
     const xml = await generateSitemapXml();
     res.setHeader('Content-Type', 'text/xml; charset=utf-8');
@@ -52,5 +52,3 @@ async function handler(req, res) {
   }
 }
 
-module.exports = handler;
-module.exports.generateSitemapXml = generateSitemapXml;

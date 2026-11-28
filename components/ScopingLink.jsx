@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CALENDLY_URL, calendlyUrl } from '../lib/analytics';
 
-export default function ScopingLink({ className, children, href }) {
+export default function ScopingLink({ className, children, href, style }) {
   const [url, setUrl] = useState(href || CALENDLY_URL);
 
   useEffect(() => {
@@ -14,6 +14,7 @@ export default function ScopingLink({ className, children, href }) {
     <a
       href={url}
       className={className}
+      style={style}
       data-scoping-call={external ? 'true' : undefined}
       {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
     >

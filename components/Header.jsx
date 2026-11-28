@@ -23,7 +23,7 @@ const LINKS = [
   { label: 'Pricing', href: '/pricing' },
   { label: 'Insights', href: '/blog' },
   { label: 'About', href: '/about' },
-  { label: 'Case Study', href: '/case-studies' },
+  { label: 'Case Studies', href: '/case-studies' },
 ];
 
 function Chevron({ open }) {
@@ -136,7 +136,7 @@ export default function Header() {
             <Link href="/pricing" onClick={closeMobile} className="rounded-lg px-3 py-3 text-base font-medium text-brand-700 hover:bg-brand-50">Pricing</Link>
             <Link href="/msp-lead-generation" onClick={closeMobile} className="rounded-lg px-3 py-3 text-base font-medium text-brand-700 hover:bg-brand-50">MSP Lead Gen</Link>
             <Link href="/about" onClick={closeMobile} className="rounded-lg px-3 py-3 text-base font-medium text-brand-700 hover:bg-brand-50">About</Link>
-            <Link href="/case-studies" onClick={closeMobile} className="rounded-lg px-3 py-3 text-base font-medium text-brand-700 hover:bg-brand-50">Case Study</Link>
+            <Link href="/case-studies" onClick={closeMobile} className="rounded-lg px-3 py-3 text-base font-medium text-brand-700 hover:bg-brand-50">Case Studies</Link>
             <Link href="/contact" onClick={closeMobile} className="rounded-lg px-3 py-3 text-base font-medium text-brand-700 hover:bg-brand-50">Contact</Link>
             <Link href="/contact" onClick={closeMobile} className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-neutral-950 px-6 py-3.5 text-base font-medium text-white transition hover:bg-neutral-800">
               Contact us

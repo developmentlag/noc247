@@ -14,6 +14,7 @@ export default function PageMeta({
   ogType = 'website',
   publishedTime,
   image = '/og-default.png',
+  robots,
 }) {
   const url = `${ORIGIN}${path}`;
   const imageUrl = image.startsWith('http') ? image : `${ORIGIN}${image}`;
@@ -23,7 +24,7 @@ export default function PageMeta({
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
-      <meta name="robots" content={robotsContent()} />
+      <meta name="robots" content={robots || robotsContent()} />
       <meta property="og:type" content={ogType} />
       {publishedTime ? <meta property="article:published_time" content={publishedTime} /> : null}
       <meta property="og:title" content={title} />

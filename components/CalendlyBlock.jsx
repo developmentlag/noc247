@@ -18,7 +18,11 @@ export default function CalendlyBlock({
           <h2 className="font-display text-3xl font-semibold tracking-tight text-brand-700">{heading}</h2>
           <p className="mt-4 text-brand-600">{body}</p>
           <div className="mt-8 overflow-hidden rounded-2xl border border-brand-100 bg-white">
-            <iframe title="Book a 30-minute scoping call" src={src} className="h-[720px] w-full" />
+            <style>{`
+              .noc-calendly{display:block;width:100%;height:1050px;border:0}
+              @media (min-width:768px){.noc-calendly{height:700px}}
+            `}</style>
+            <iframe title="Book a 30-minute scoping call" src={src} className="noc-calendly" />
           </div>
         </div>
       </div>
