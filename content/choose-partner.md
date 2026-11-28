@@ -237,7 +237,7 @@ We would rather you check our answers than trust them. Everything below is publi
 | Escalation | Named contact, then a fallback. The client relationship stays with you. | [White-label NOC](/white-label-noc-services) |
 | Reporting | The handover is on the ticket. A report is only as good as those ticket notes. | [Shift handover](/resources/msp-shift-handover-checklist) |
 | Pricing | No public rate card. Standard onboarding has no setup fee. Further work is quoted first. | [Pricing](/pricing) |
-| Delivery | Engineers are based in Mumbai. There is no second office on the site. | [About](/about) |
+| Delivery | Hours, devices and approved actions are named on the quote. | [About](/about) |
 | Onboarding | Access, mapping, a check that the account works, then the agreed hours. Day counts are not published. | [Managed NOC](/managed-noc-services-for-msps) |
 
 Exit terms and contract length are agreed on the scoping call, so put the "how do we exit?" question to us like any other vendor.

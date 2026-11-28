@@ -15,9 +15,9 @@ function region(page) {
 const uk = region({
   path: '/noc-services-for-msps-uk',
   title: 'White-Label NOC Support for UK MSPs | NOC247',
-  description: 'Out-of-hours NOC for UK MSPs. We triage in your tools, follow your runbooks and hand the queue back before your desk opens. Engineers are in Mumbai.',
+  description: 'Out-of-hours NOC for UK MSPs. We triage in your tools, follow your runbooks and hand the queue back before your desk opens.',
   h1: 'Out-of-hours NOC support for UK MSPs',
-  lede: 'Your engineers finish the UK working day. The queue for the devices you name stays with NOC247 until the handover you set, including the nights and weekends on the quote. The people doing that work are based in Mumbai.',
+  lede: 'Your engineers finish the UK working day. The queue for the devices you name stays with NOC247 until the handover you set, including the nights and weekends on the quote.',
   crumb: 'United Kingdom',
   workflow: overnightWorkflow,
   sections: [
@@ -50,9 +50,9 @@ const uk = region({
     },
     {
       id: 'delivery',
-      heading: 'Where the work is delivered, and the commercial scope',
+      heading: 'Commercial scope',
       paragraphs: [
-        'Engineers are based in Mumbai, India. A UK MSP is a commercial scope and a set of clocks, not a UK engineering team. The commercial scope is the devices, the hours and the holidays written on the quote. UK bank holidays are covered only when that quote says so, and the nations differ: England, Scotland, Wales and Northern Ireland do not share one list.',
+        'A UK MSP is a commercial scope and a set of clocks. The scope is the devices, the hours and the holidays written on the quote. UK bank holidays are covered only when that quote says so, and the nations differ: England, Scotland, Wales and Northern Ireland do not share one list.',
       ],
       table: {
         caption: 'Coverage schedule. Times are UK local.',
@@ -78,7 +78,7 @@ const uk = region({
     },
     {
       question: 'Are the engineers in the UK?',
-      answer: 'No. Engineers are based in Mumbai. The ticket is still updated in your PSA under your brand.',
+      answer: 'No. The ticket is still updated in your PSA under your brand.',
     },
   ],
   cta: {
@@ -94,7 +94,7 @@ const uk = region({
 const us = region({
   path: '/noc-services-for-msps-us',
   title: 'White-Label NOC Coverage for US MSPs | NOC247',
-  description: 'NOC coverage for US MSPs in the client time zone you name. Holidays and hours are on the quote. Engineers are based in Mumbai.',
+  description: 'NOC coverage for US MSPs in the client time zone you name. Holidays and hours are on the quote.',
   h1: 'White-label NOC coverage for US MSPs',
   lede: 'A US MSP often has clients in more than one time zone and a desk that stops in one of them. The quote picks the zone that matters for handover, and the devices that are in scope.',
   crumb: 'United States',
@@ -115,12 +115,6 @@ const us = region({
       heading: 'RMM and PSA workflow',
       paragraphs: [
         'The work runs in your RMM and your PSA. ConnectWise, NinjaOne, Datto, Halo, N-able, Auvik and Kaseya each have a workflow page where the product is one we already describe. The account is yours. We do not claim a US office to sit closer to the tenant.',
-      ],
-    },
-    {
-      heading: 'Actual delivery',
-      paragraphs: [
-        'Engineers are based in Mumbai. A ticket updated during a US night was written by that team. The published address is the Mumbai address on the About page.',
       ],
     },
     {
@@ -155,7 +149,7 @@ const anz = region({
   title: 'After-Hours NOC for Australian and New Zealand MSPs | NOC247',
   description: 'After-hours NOC for MSPs in Australia and New Zealand. Sydney, Perth and Auckland clocks are worked out on the quote. No local office.',
   h1: 'After-hours NOC coverage for Australian and New Zealand MSPs',
-  lede: 'Australia is not one time zone, and New Zealand is not an Australian zone with a different name. The handover is a local morning for the desk that will read it. Engineers are based in Mumbai. There is no Sydney, Perth or Auckland office.',
+  lede: 'Australia is not one time zone, and New Zealand is not an Australian zone with a different name. The handover is a local morning for the desk that will read it. There is no Sydney, Perth or Auckland office.',
   crumb: 'Australia and New Zealand',
   sections: [
     {
@@ -185,14 +179,14 @@ const anz = region({
     {
       heading: 'Quote scope',
       paragraphs: [
-        'Scope is devices, hours, tools and the holidays you listed. Standard onboarding has no setup fee. Delivery stays in Mumbai. Serving an Australian or New Zealand MSP is a commercial scope, not a local team.',
+        'Scope is devices, hours, tools and the holidays you listed. Standard onboarding has no setup fee. Serving an Australian or New Zealand MSP is a commercial scope, not a local team.',
       ],
     },
   ],
   faqs: [
     {
       question: 'Do you have an Australian or New Zealand office?',
-      answer: 'No. Engineers are based in Mumbai.',
+      answer: 'No. There is no Sydney, Perth or Auckland office.',
     },
     {
       question: 'Can one schedule cover Sydney and Perth?',
@@ -212,7 +206,7 @@ const anz = region({
 const sg = region({
   path: '/noc-services-for-msps-singapore',
   title: 'White-Label NOC Coverage for Singapore MSPs | NOC247',
-  description: 'White-label NOC for Singapore MSPs. SGT hours, ticket ownership and Mumbai delivery are explicit. No Singapore office.',
+  description: 'White-label NOC for Singapore MSPs. SGT hours and ticket ownership are on the quote. No Singapore office.',
   h1: 'White-label NOC coverage for Singapore MSPs',
   lede: 'Singapore works a single time zone, SGT, all year. The useful question is which hours your desk already covers, and which devices in the region should be on our queue when you are off.',
   crumb: 'Singapore',
@@ -238,7 +232,7 @@ const sg = region({
     {
       heading: 'Delivery and access',
       paragraphs: [
-        'Engineers are based in Mumbai. There is no Singapore office. Access is an account in your RMM and PSA, which you can revoke. If a client requires data to stay in a named region, that constraint has to be agreed before onboarding. It is not implied here.',
+        'There is no Singapore office. Access is an account in your RMM and PSA, which you can revoke. If a client requires data to stay in a named region, that constraint has to be agreed before onboarding. It is not implied here.',
       ],
     },
     {
@@ -251,7 +245,7 @@ const sg = region({
   faqs: [
     {
       question: 'Do you have staff in Singapore?',
-      answer: 'No. Delivery is from Mumbai. The ticket is still in your PSA.',
+      answer: 'No. The ticket is still in your PSA.',
     },
     {
       question: 'Are Singapore public holidays included?',
@@ -291,7 +285,7 @@ const enterprise = region({
     {
       heading: 'Delivery requirements',
       paragraphs: [
-        'Engineers are based in Mumbai. You provide remote access, the role, and a named bridge contact. If your policy forbids access from India, say that before a quote. We will not imply a local presence to get around it.',
+        'You provide remote access, the role, and a named bridge contact. If your policy forbids access from outside the regions you allow, say that before a quote. We will not imply a local presence to get around it.',
       ],
     },
     {

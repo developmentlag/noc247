@@ -5,7 +5,7 @@ import CalendlyBlock from '../components/CalendlyBlock';
 import { webPageGraph } from '../lib/site';
 
 const title = 'Contact NOC247 | Scoping and Enquiries';
-const description = 'Send a NOC enquiry or book the 30-minute scoping call. The form goes to hello@noc247.io. Engineers are based in Mumbai.';
+const description = 'Send a NOC enquiry or book the 30-minute scoping call. The form goes to hello@noc247.io.';
 const path = '/contact';
 
 export default function ContactPage() {
@@ -33,7 +33,7 @@ export default function ContactPage() {
               Use the form for a coverage question, a quote input list, or another request. You will see a confirmation on this page when it is accepted. We reply to the work email you enter. The inbox is hello@noc247.io.
             </p>
             <p className="mt-4 text-sm leading-6 text-brand-600">
-              2nd Floor, Awfis, Kalpataru Prime, Wagle Industrial Estate, Thane West, Mumbai 400604, India. Engineers are based in Mumbai.
+              2nd Floor, Awfis, Kalpataru Prime, Wagle Industrial Estate, Thane West, Mumbai 400604, India.
             </p>
           </div>
           <LeadForm

@@ -1,3 +1,5 @@
+import { ProcessSteps } from './WorkflowDiagram';
+
 const STEPS = [
   {
     title: 'Alert in the RMM',
@@ -43,39 +45,7 @@ export default function NocFlow({ tool }) {
               ? `On this page the monitoring side is ${tool}. The path is the same: the alert starts in the monitoring tool, and the ticket is updated in the PSA or ITSM your desk reads.`
               : 'The alert starts in the RMM. The ticket is updated in the PSA or ITSM. NOC247 works in both with an account you create.'}
           </p>
-          <ol className="mt-8">
-            {STEPS.map((step, index) => (
-              <li key={step.title} className="relative flex gap-4 pb-5 last:pb-0">
-                {index < STEPS.length - 1 ? (
-                  <span className="absolute left-5 top-11 h-[calc(100%-2.25rem)] w-px bg-[#d9e3f4]" aria-hidden="true" />
-                ) : null}
-                <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1f6feb] text-sm font-semibold text-white">
-                  {index + 1}
-                </span>
-                <div className="min-w-0 flex-1 rounded-2xl border border-[#d9e3f4] bg-[#f7f9fc] px-4 py-3">
-                  <p className="font-semibold text-[#0b2545]">{step.title}</p>
-                  <p className="mt-1 text-sm leading-6 text-[#3d5270]">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <svg viewBox="0 0 640 72" className="mt-6 hidden w-full md:block" role="img" aria-label="Seven steps from the RMM alert to the morning handover">
-            <title>Alert, triage, runbook, ticket, escalation, recovery, handover</title>
-            {STEPS.map((step, index) => {
-              const x = 8 + index * 90;
-              return (
-                <g key={step.title}>
-                  <circle cx={x + 28} cy="28" r="16" fill="#1f6feb" />
-                  <text x={x + 28} y="33" textAnchor="middle" fill="#ffffff" fontSize="13" fontFamily="sans-serif">
-                    {index + 1}
-                  </text>
-                  {index < STEPS.length - 1 ? (
-                    <path d={`M ${x + 46} 28 H ${x + 82}`} stroke="#0b2545" strokeWidth="1.5" />
-                  ) : null}
-                </g>
-              );
-            })}
-          </svg>
+          <ProcessSteps steps={STEPS} stack />
         </div>
       </div>
     </section>

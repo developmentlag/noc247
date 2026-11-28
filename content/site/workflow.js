@@ -3,23 +3,23 @@ const overnightWorkflow = {
   steps: [
     {
       title: 'Triage',
-      text: 'The ticket shows the device, the customer and the check that failed. A repeat of an open alert is added to that ticket.',
+      text: 'The ticket shows the device, the customer and the check that failed.',
     },
     {
       title: 'Approved action',
-      text: 'Where the runbook allows a retry or a named check, we run it and write the result. Where it does not, we stop.',
+      text: 'Where the runbook allows a retry or a named check, we run it and write the result.',
     },
     {
       title: 'Escalation',
-      text: 'Work outside the runbook goes to the named contact. If they do not answer, we use the fallback contact and record the attempt.',
+      text: 'Work outside the runbook goes to the named contact, then the fallback.',
     },
     {
       title: 'Recovery check',
-      text: 'We check the monitor again. A clear result is noted. An alert that is still firing stays open with the current state.',
+      text: 'We check the monitor again and note whether the alert is still firing.',
     },
     {
       title: 'Handover',
-      text: 'The receiving engineer sees the device, the checks, the owner and the next action. The shift ending does not close the ticket.',
+      text: 'The receiving engineer sees the device, the checks, the owner and the next action.',
     },
   ],
 };

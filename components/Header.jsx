@@ -33,7 +33,7 @@ const MENUS = [
       ['/noc-services-for-msps-uk', 'United Kingdom', 'Out-of-hours around the UK day'],
       ['/noc-services-for-msps-us', 'United States', 'Client time zones and holidays'],
       ['/noc-services-for-msps-australia-new-zealand', 'Australia and New Zealand', 'Sydney, Perth, Auckland'],
-      ['/noc-services-for-msps-singapore', 'Singapore', 'SGT hours, Mumbai delivery'],
+      ['/noc-services-for-msps-singapore', 'Singapore', 'SGT hours and ticket ownership'],
       ['/enterprise-noc-services', 'Enterprise IT', 'A different buyer from an MSP'],
     ],
   },

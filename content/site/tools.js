@@ -559,7 +559,7 @@ const servicenow = toolPage({
     {
       heading: 'Validation and licences',
       paragraphs: [
-        'You provide the licences and the role. Validation is opening one incident in the right group, adding a work note, and showing that the account cannot do the things you withheld. Engineers are based in Mumbai. Access is remote, to your instance.',
+        'You provide the licences and the role. Validation is opening one incident in the right group, adding a work note, and showing that the account cannot do the things you withheld. Access is remote, to your instance.',
       ],
     },
   ],

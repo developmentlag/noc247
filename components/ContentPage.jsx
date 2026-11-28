@@ -102,8 +102,12 @@ export default function ContentPage({
                 ) : null}
               </article>
             ))}
-            {workflow ? <WorkflowDiagram title={workflow.title} steps={workflow.steps} /> : null}
           </div>
+          {workflow ? (
+            <div className="mx-auto mt-4 max-w-6xl">
+              <WorkflowDiagram title={workflow.title} steps={workflow.steps} />
+            </div>
+          ) : null}
         </div>
       </section>
       {downloads ? (

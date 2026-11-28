@@ -59,7 +59,7 @@ const managed = {
       heading: 'Onboarding and quote inputs',
       paragraphs: [
         'Standard onboarding has no setup fee. That covers access, mapping the devices in scope, and confirming the account can read those devices and write the ticket. Extra runbook writing or an unusual tool is quoted before anyone starts. There is no published minimum device count. A first phase can be the critical servers and network devices you name.',
-        'The quote needs the RMM, the PSA or ITSM, the hours, which devices, and which holidays are in scope. Engineers are based in Mumbai. The commercial relationship is with your MSP, wherever your clients sit.',
+        'The quote needs the RMM, the PSA or ITSM, the hours, which devices, and which holidays are in scope. The commercial relationship is with your MSP, wherever your clients sit.',
       ],
       list: [
         'Tool access you control, and can revoke',
@@ -132,7 +132,7 @@ const whiteLabel = {
     {
       heading: 'Starting scope',
       paragraphs: [
-        'Most MSPs start with the hours their own desk is off, and with the devices that hurt if they wait until morning. Standard onboarding has no setup fee. Anything beyond access, mapping and a validation of the account is quoted first. Engineers are based in Mumbai.',
+        'Most MSPs start with the hours their own desk is off, and with the devices that hurt if they wait until morning. Standard onboarding has no setup fee. Anything beyond access, mapping and a validation of the account is quoted first.',
       ],
     },
   ],
@@ -188,7 +188,6 @@ const outsourced = {
       heading: 'How this differs from hiring a night shift',
       paragraphs: [
         'An employed night shift sits on your payroll, your holiday cover and your management line. An outsourced queue is a scoped service: hours, devices, runbook, and the contacts we may call. The in-house comparison shows the staffing arithmetic. It does not produce a NOC247 price.',
-        'Engineers are based in Mumbai. There is no second office behind this offer.',
       ],
     },
   ],
@@ -414,10 +413,10 @@ const pricing = {
 
 const about = {
   path: '/about',
-  title: 'About NOC247 | Mumbai NOC for MSPs',
-  description: 'NOC247 is a white-label NOC for MSPs. Engineers are based in Mumbai. The Mumbai address, the contact email and the delivery model are on this page.',
+  title: 'About NOC247 | White-Label NOC for MSPs',
+  description: 'NOC247 is a white-label NOC for MSPs. The contact email and how the service is delivered are on this page.',
   eyebrow: 'About',
-  h1: 'NOC247 is a white-label NOC, delivered from Mumbai',
+  h1: 'NOC247 is a white-label NOC for MSPs',
   lede: 'We monitor, triage, follow approved runbooks and hand work back inside the MSP tools. That is the company. The rest of this page is the delivery model and the facts we can stand behind.',
   crumbs: homeCrumbs('About', '/about'),
   sections: [
@@ -426,12 +425,6 @@ const about = {
       paragraphs: [
         'NOC247, also written NOC 24/7, provides white-label network operations support for managed service providers. The work is alert triage, approved L1 and L2 actions, escalation and handover. Security operations, where they are in scope at all, are described separately and only to the extent we actually deliver them.',
         'The contact email is hello@noc247.io. The address is 2nd Floor, Awfis, Kalpataru Prime, Wagle Industrial Estate, Thane West, Mumbai 400604, India.',
-      ],
-    },
-    {
-      heading: 'Where the engineers are',
-      paragraphs: [
-        'Engineers are based in Mumbai. Covering a UK night, a US evening or a Sydney morning does not place the engineer in that country. The only office address NOC247 publishes is the Mumbai address on this page.',
         'If a future contract requires a specific processing location, that requirement has to be agreed in writing. It is not implied by the country of the MSP.',
       ],
     },
@@ -445,7 +438,7 @@ const about = {
   faqs: [
     {
       question: 'Are you a UK company because you cover UK MSPs?',
-      answer: 'No. Engineers are based in Mumbai. UK coverage is a commercial scope and a time zone, not a UK office.',
+      answer: 'No. UK coverage is a commercial scope and a time zone, not a UK office.',
     },
     {
       question: 'Who do we contact?',
