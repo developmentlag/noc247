@@ -1,4 +1,36 @@
+# NOC247 robots policy, reviewed 28 November 2026.
+# Search retrieval is allowed. Training-crawler preferences are unchanged from the
+# previous allow-all file: GPTBot, Google-Extended and ClaudeBot are not disallowed.
+# More specific groups below repeat Allow so the search bots are explicit.
+# Sources checked: https://developers.openai.com/api/docs/bots
+# https://privacy.claude.com/en/articles/8896518
+# https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://www.noc247.io/sitemap.xml

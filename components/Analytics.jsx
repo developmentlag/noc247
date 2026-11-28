@@ -1,19 +1,40 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { CALENDLY_URL, trackCalendlyBooking, trackCalendlyClick, trackPageView } from '../lib/analytics';
+import {
+  calendlyPostMessageKind,
+  captureLandingAttribution,
+  isCalendlyHref,
+  trackBookCallClick,
+  trackCalendlyTimeSelected,
+  trackFileDownload,
+  trackPageView,
+  trackScheduleCall,
+} from '../lib/analytics';
 
-function isCalendlyHref(href) {
-  return typeof href === 'string' && href.indexOf('calendly.com/noc247-scoping-call') !== -1;
+function fileParts(href) {
+  try {
+    const url = new URL(href, window.location.origin);
+    const name = decodeURIComponent(url.pathname.split('/').pop() || '');
+    const extension = (name.split('.').pop() || '').toLowerCase();
+    if (!name || !extension || name === extension) return null;
+    return { fileName: name, fileExtension: extension, linkUrl: url.pathname };
+  } catch {
+    return null;
+  }
 }
 
 export default function Analytics() {
   const router = useRouter();
 
   useEffect(() => {
+    captureLandingAttribution();
+  }, []);
+
+  useEffect(() => {
     const send = (url) => {
+      captureLandingAttribution();
       window.setTimeout(() => trackPageView(url), 0);
     };
-
     send(router.asPath);
     const onRoute = (url) => send(url);
     router.events.on('routeChangeComplete', onRoute);
@@ -22,19 +43,22 @@ export default function Analytics() {
 
   useEffect(() => {
     const onClick = (event) => {
-      const anchor = event.target && event.target.closest ? event.target.closest('a') : null;
+      const anchor = event.target && event.target.closest ? event.target.closest('a,button') : null;
       if (!anchor) return;
       const href = anchor.getAttribute('href') || '';
-      const label = (anchor.textContent || '').replace(/\s+/g, ' ').trim();
-      if (isCalendlyHref(href) || /book a 30-minute/i.test(label)) {
-        trackCalendlyClick(isCalendlyHref(href) ? href : CALENDLY_URL);
+      if (anchor.dataset.scopingCall === 'true' || isCalendlyHref(href)) {
+        trackBookCallClick(isCalendlyHref(href) ? href : undefined);
+      }
+      if (anchor.dataset.download === 'true' || /\/downloads\//.test(href)) {
+        const file = fileParts(href);
+        if (file) trackFileDownload(file);
       }
     };
 
     const onMessage = (event) => {
-      if (typeof event.origin !== 'string' || event.origin.indexOf('calendly.com') === -1) return;
-      const data = event.data;
-      if (data && data.event === 'calendly.event_scheduled') trackCalendlyBooking();
+      const kind = calendlyPostMessageKind(event);
+      if (kind === 'scheduled') trackScheduleCall();
+      if (kind === 'time_selected') trackCalendlyTimeSelected();
     };
 
     document.addEventListener('click', onClick);

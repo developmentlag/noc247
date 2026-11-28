@@ -1,0 +1,2 @@
+asset_or_customer,ticket,impact,priority,owner,actions,evidence,current_state,next_action,deadline,time_zone,escalation_contact,fallback_contact,receiving_acceptance
+Northwind FW-02,18421,Branch VPN down,P1 (name configured by the MSP),Night technician,Tunnel check; vendor status check,Monitor still critical,Down,Duty engineer confirms the circuit,08:15,Europe/London,Priya Shah called 02:10 no answer,Director answered 02:18 and approved waiting,pending

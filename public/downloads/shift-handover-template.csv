@@ -1,0 +1,2 @@
+asset_or_customer,ticket,impact,priority,owner,actions,evidence,current_state,next_action,deadline,time_zone,escalation_contact,fallback_contact,receiving_acceptance
+,,,,,,,open,,,,,pending

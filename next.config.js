@@ -19,6 +19,9 @@ function collectIndexHtmlFiles(dir) {
 
 module.exports = {
   reactStrictMode: true,
+  env: {
+    NEXT_PUBLIC_ROBOTS: process.env.VERCEL_ENV === 'preview' ? 'noindex, nofollow' : 'index, follow',
+  },
   async redirects() {
     return [
       {
