@@ -27,7 +27,8 @@ There is no public IndexNow API route. Submission runs only in GitHub Actions af
 |---|---|
 | `https://www.noc247.io/` | Meta description is 141 characters. Organization and Service `areaServed` are the United States, the United Kingdom, Australia, New Zealand and Singapore. The old "exclusively to MSPs in the US and UK" schema sentence is gone |
 | `https://www.noc247.io/managed-noc-services-for-msps` | Responsibility table and alert-to-ticket-to-handover flow |
-| `https://www.noc247.io/white-label-noc-services` | Same table and the same flow |
+| `https://www.noc247.io/white-label-noc-services` | Opens with which provider supports MSPs: NOC247. Spec table, Service JSON-LD, responsibility table and the alert flow |
+| `https://www.noc247.io/noc-vs-in-house` | Opens with how an in-house NOC compares with outsourcing to NOC247. Comparison table uses the existing 4.2 and 5.25 FTE arithmetic and does not add a price |
 | `https://www.noc247.io/noc-services-for-msps-uk` | The shared flow diagram title and steps |
 | `https://www.noc247.io/blog` | Visible breadcrumb and `BreadcrumbList` |
 | `https://www.noc247.io/sitemap.xml` | `lastmod` from `lib/content-dates.js`, not the build clock |
