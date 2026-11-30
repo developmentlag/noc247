@@ -4,11 +4,12 @@ import {
   calendlyPostMessageKind,
   captureLandingAttribution,
   isCalendlyHref,
-  trackBookCallClick,
+  calendlyDedupeId,
   trackCalendlyTimeSelected,
   trackFileDownload,
   trackPageView,
-  trackScheduleCall,
+  trackScopingCallBooked,
+  trackScopingCallClick,
 } from '../lib/analytics';
 
 function fileParts(href) {
@@ -47,7 +48,7 @@ export default function Analytics() {
       if (!anchor) return;
       const href = anchor.getAttribute('href') || '';
       if (anchor.dataset.scopingCall === 'true' || isCalendlyHref(href)) {
-        trackBookCallClick(isCalendlyHref(href) ? href : undefined);
+        trackScopingCallClick(isCalendlyHref(href) ? href : undefined);
       }
       if (anchor.dataset.download === 'true' || /\/downloads\//.test(href)) {
         const file = fileParts(href);
@@ -57,7 +58,7 @@ export default function Analytics() {
 
     const onMessage = (event) => {
       const kind = calendlyPostMessageKind(event);
-      if (kind === 'scheduled') trackScheduleCall();
+      if (kind === 'scheduled') trackScopingCallBooked(calendlyDedupeId(event));
       if (kind === 'time_selected') trackCalendlyTimeSelected();
     };
 

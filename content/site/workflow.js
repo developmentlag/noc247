@@ -1,25 +1,25 @@
 const overnightWorkflow = {
-  title: 'One failed backup, from alert to handover',
+  title: 'Alert to ticket to handover',
   steps: [
     {
-      title: 'Triage',
-      text: 'The ticket shows the device, the customer and the check that failed.',
+      title: 'Alert',
+      text: 'A monitor fires on a device in the MSP tenant. The alert stays attached to that device.',
     },
     {
-      title: 'Approved action',
-      text: 'Where the runbook allows a retry or a named check, we run it and write the result.',
+      title: 'Ticket',
+      text: 'The alert is matched to the customer, the check and any ticket already open. A second ticket is not opened for the same fault.',
+    },
+    {
+      title: 'Approved remediation',
+      text: 'If the runbook names the action, it is run and the result is written on the ticket. If it does not, the action is not taken.',
     },
     {
       title: 'Escalation',
-      text: 'Work outside the runbook goes to the named contact, then the fallback.',
-    },
-    {
-      title: 'Recovery check',
-      text: 'We check the monitor again and note whether the alert is still firing.',
+      text: 'Work outside the runbook goes to the named contact, then the fallback. Both attempts stay on the ticket.',
     },
     {
       title: 'Handover',
-      text: 'The receiving engineer sees the device, the checks, the owner and the next action.',
+      text: 'The receiving engineer sees the device, the checks, the owner and the next action. Ending the shift does not close the ticket.',
     },
   ],
 };

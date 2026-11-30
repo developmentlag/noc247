@@ -4,7 +4,7 @@ Do not fill result columns from memory. A row is empty until someone runs the pr
 
 ## Retrieval policy
 
-`public/robots.txt` allows Googlebot, Google-Extended, OAI-SearchBot, ChatGPT-User, GPTBot, Claude-SearchBot, Claude-User and ClaudeBot. The previous file was allow-all, so training access is unchanged. Search bots are named so the intent is obvious. No `llms.txt`. No second copy of a page for an AI crawler.
+`public/robots.txt` allows Bingbot, Googlebot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot and Perplexity-User on public pages, and disallows `/api/` and `/internal/` for every group. GPTBot, ClaudeBot and Google-Extended are in a separate training group. They are still allowed on public pages, so training access is unchanged from the previous allow-all file, and they do not receive a rule that would reopen private paths. The tradeoff is written in `internal/BING-INDEXNOW-SEO-HANDOVER.md`. No `llms.txt`. No second copy of a page for an AI crawler.
 
 Checked against the vendor docs named in the brief on 28 November 2026:
 

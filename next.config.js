@@ -22,6 +22,33 @@ module.exports = {
   env: {
     NEXT_PUBLIC_ROBOTS: process.env.VERCEL_ENV === 'preview' ? 'noindex, nofollow' : 'index, follow',
   },
+  async headers() {
+    const preview = process.env.VERCEL_ENV === 'preview';
+    const robots = preview ? 'noindex, nofollow' : 'index, follow';
+    const commit = process.env.VERCEL_GIT_COMMIT_SHA || '';
+    const publicHeaders = [{ key: 'X-Robots-Tag', value: robots }];
+    const privateHeaders = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
+    if (commit) {
+      publicHeaders.push({ key: 'X-Commit-Sha', value: commit });
+      privateHeaders.push({ key: 'X-Commit-Sha', value: commit });
+    }
+    // The public pattern does not match /api or /internal, so those routes
+    // keep noindex even when another rule also matches.
+    return [
+      {
+        source: '/((?!api/|api$|internal/|internal$).*)',
+        headers: publicHeaders,
+      },
+      {
+        source: '/api/:path*',
+        headers: privateHeaders,
+      },
+      {
+        source: '/internal/:path*',
+        headers: privateHeaders,
+      },
+    ];
+  },
   async redirects() {
     return [
       {
