@@ -15,6 +15,8 @@ export default function BlogIndexPage({ blogs = [] }) {
 
   const jsonLd = {
     '@context': 'https://schema.org',
+    '@graph': [
+      {
     '@type': 'Blog',
     '@id': 'https://www.noc247.io/blog#blog',
     name: 'NOC247 insights',
@@ -40,7 +42,17 @@ export default function BlogIndexPage({ blogs = [] }) {
         '@type': 'Organization',
         name: b.author || 'NOC247',
       },
-    })),
+      })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': 'https://www.noc247.io/blog#breadcrumbs',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.noc247.io/' },
+          { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://www.noc247.io/blog' },
+        ],
+      },
+    ],
   };
 
   return (
@@ -81,7 +93,12 @@ export default function BlogIndexPage({ blogs = [] }) {
           <section aria-label="Blog intro" className="bg-white pt-14 pb-10 md:pt-20 md:pb-14">
             <div className="container mx-auto px-4 md:px-8">
               <div className="mx-auto max-w-3xl text-center">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-600">
+                <p className="text-sm text-neutral-500">
+                  <Link href="/" className="hover:text-neutral-950">Home</Link>
+                  <span aria-hidden="true"> / </span>
+                  <span aria-current="page">Insights</span>
+                </p>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-accent-600">
                   Insights
                 </p>
                 <h1 className="mt-4 font-sans text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-neutral-950 md:text-[3.25rem]">

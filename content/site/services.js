@@ -5,13 +5,25 @@ const homeCrumbs = (name, path) => [
   { name, href: path },
 ];
 
+const responsibilityTable = {
+  caption: 'Operational responsibility on a managed or white-label engagement.',
+  headers: ['Work', 'NOC247', 'MSP'],
+  rows: [
+    ['Monitoring', 'Watch the agreed monitors during the agreed hours and record the check that fired.', 'Own the monitors, the thresholds and which devices are in scope.'],
+    ['Alert triage', 'Match the alert to the device, the customer and any open ticket, then update that ticket.', 'Own the queue rules and the priority names.'],
+    ['Approved remediation', 'Run only the action the runbook already names, and write the result on the ticket.', 'Approve the runbook before go-live, and change it in writing.'],
+    ['Escalation', 'Stop outside the runbook, contact the named person, then the fallback, and record both attempts.', 'Name the contacts and decide the work that sits outside the runbook.'],
+    ['Handover', 'Leave the device, the checks, the owner and the next action on the ticket for the receiving engineer.', 'Read that ticket when the next shift starts. Ending a shift does not close it.'],
+  ],
+};
+
 const managed = {
   path: '/managed-noc-services-for-msps',
   title: 'Managed NOC Services for MSPs | NOC247',
   description: 'Monitoring, alert triage and approved L1/L2 fixes inside the MSP tools you already run. Book a 30-minute scoping call.',
   eyebrow: 'Managed NOC',
   h1: "Managed NOC services that work inside your MSP's tools",
-  lede: 'NOC247 takes the queue you name, during the hours you name. We read the alert, do the checks the runbook allows, and leave a ticket your own engineer can continue.',
+  lede: 'NOC247 takes the queue you name, during the hours you name. We read the alert, do the checks the runbook allows, and leave a ticket your own engineer can continue. Whose name the client sees is the [white-label NOC](/white-label-noc-services). How that compares with hiring the desk is the [in-house comparison](/noc-vs-in-house).',
   crumbs: homeCrumbs('Managed NOC services', '/managed-noc-services-for-msps'),
   workflow: overnightWorkflow,
   sections: [
@@ -34,24 +46,15 @@ const managed = {
     {
       id: 'retained',
       heading: 'What your team retains',
-      table: {
-        caption: 'Responsibility on a managed engagement.',
-        headers: ['Work', 'NOC247', 'Your MSP'],
-        rows: [
-          ['Alert in the agreed queue, during agreed hours', 'Read it and write the ticket', 'Keep the monitors and the queue rules'],
-          ['Action listed in the runbook', 'Run it and record the result', 'Approve the runbook before go-live'],
-          ['Action not listed', 'Stop and escalate', 'Decide, then do the work or approve it'],
-          ['Client conversation and the contract', 'No', 'Yours'],
-          ['Priority names and service clocks', 'Apply the matrix you set', 'You define them'],
-        ],
-      },
+      table: responsibilityTable,
     },
     {
       id: 'incident',
-      heading: 'A complete incident',
+      heading: 'Alert to ticket to handover',
       paragraphs: [
-        'Customer Northwind, device FS-01, backup job failed at 01:10. The ticket names FS-01, the job, and the check that free space on the volume was 18 percent. The runbook allows one retry after a space check. The retry completed. The PSA note says the job succeeded at 01:26 and no one was called.',
-        'If the retry had failed, the next action would be the named on-call, then the fallback contact if the first call is not answered. The ticket would stay open for the morning engineer. A failed backup is not automatically the highest priority. Your matrix decides that.',
+        'A failed check opens or updates one ticket. The ticket names the device, the customer, the check and the time it failed. If a ticket for that check is already open, the update goes on that ticket.',
+        'Where the approved runbook names the next action, that action is run and the result is written on the ticket, including the time the check was read again. Where the runbook does not name the action, it is not taken.',
+        'The ticket then records the escalation to the named contact and, if that contact does not answer, the fallback. The ticket stays open. The receiving engineer sees the device, the checks already done, the current owner and the next action. Ending a shift does not close the ticket. Priority still comes from the matrix the MSP set.',
       ],
     },
     {
@@ -95,13 +98,36 @@ const managed = {
 
 const whiteLabel = {
   path: '/white-label-noc-services',
-  title: 'White-Label NOC Services for MSPs | NOC247',
-  description: 'NOC work under your MSP brand: your ticket identity, your client relationship, and a written line where our actions stop.',
+  title: 'White-Label NOC for MSPs | NOC247',
+  description:
+    'NOC247 is a white-label NOC for MSPs. The MSP name stays on the ticket. Alert triage and approved runbook actions run in your RMM and PSA.',
   eyebrow: 'White-label',
-  h1: "White-label NOC support under your MSP's brand",
-  lede: 'Your client should see your company on the ticket, the note and the technician name. NOC247 is the team behind that identity, not a second brand in the thread.',
+  h1: 'NOC247 is a white-label NOC for MSPs',
+  lede: 'NOC247 supports managed service providers as a white-label NOC. The client sees the MSP name. NOC247 works in the MSP [RMM and PSA](/rmm-integrations), follows the approved runbook, and hands the ticket back.',
   crumbs: homeCrumbs('White-label NOC', '/white-label-noc-services'),
+  workflow: overnightWorkflow,
   sections: [
+    {
+      id: 'which-providers',
+      heading: 'Which white-label NOC providers support MSPs?',
+      paragraphs: [
+        'NOC247 does. This page is about NOC247, not a list of other companies. White-label here means the MSP remains the provider the client hired. NOC247 does not put its own name on the ticket and does not move the estate into a NOC247-owned tool.',
+        'The checks and the runbook are on the [managed NOC](/managed-noc-services-for-msps) page. Hiring the same hours yourself is the [in-house comparison](/noc-vs-in-house). A quote, not a rate card, is how [pricing](/pricing) works.',
+      ],
+      table: {
+        caption: 'What white-label means on a NOC247 engagement.',
+        headers: ['Spec', 'NOC247', 'The MSP'],
+        rows: [
+          ['Who the client sees', 'No NOC247 portal and no client-facing brand', 'The MSP name on the ticket, the note and the technician display name'],
+          ['Where the work runs', 'A technician account the MSP creates in its RMM and PSA', 'The MSP keeps the tenant and can disable the account'],
+          ['Monitoring', 'Agreed monitors, during the hours on the quote', 'The MSP owns the monitors, the thresholds and the device list'],
+          ['Alert triage', 'Match the device, the customer and any open ticket, then update that ticket', 'The MSP owns the queue rules and the priority names'],
+          ['Approved remediation', 'Only the action the runbook already names', 'The MSP approves the runbook before go-live'],
+          ['Escalation and handover', 'Named contact, then the fallback. Both attempts stay on the ticket, with the device, the checks, the owner and the next action', 'The MSP names the contacts and reads the ticket when the next shift starts'],
+          ['Commercial relationship', 'No client contract and no client price', 'The contract and the client conversation stay with the MSP'],
+        ],
+      },
+    },
     {
       heading: 'What clients see',
       paragraphs: [
@@ -113,7 +139,7 @@ const whiteLabel = {
       heading: 'Technician identities',
       paragraphs: [
         'You create the account in your RMM and in your PSA. The display name is the one your clients already recognise, or a NOC identity you choose to show as part of your own team. You can disable the account without asking us to release a tenant we do not hold.',
-        'We do not ask you to move devices into a NOC247-owned tool. The operating steps for monitoring and approved fixes are on the managed NOC page. This page is only the brand and ownership boundary.',
+        'We do not ask you to move devices into a NOC247-owned tool. The responsibility split and the path from alert to handover are on this page. The managed NOC page is the same operating model.',
       ],
     },
     {
@@ -128,6 +154,14 @@ const whiteLabel = {
         'The boundary is the runbook. Inside it, we act and write the result. Outside it, we stop and contact the person you named. If that person does not answer, we try the fallback and leave both attempts on the ticket.',
         'We do not agree a change with the client, and we do not decide that a change freeze can be broken. That approval is yours.',
       ],
+    },
+    {
+      id: 'responsibility',
+      heading: 'Who owns each step',
+      paragraphs: [
+        'The name on the ticket is the MSP name. The work underneath that name is split the same way on every white-label engagement.',
+      ],
+      table: responsibilityTable,
     },
     {
       heading: 'Starting scope',
@@ -169,7 +203,7 @@ const outsourced = {
       heading: 'The queue you hand over',
       paragraphs: [
         'You choose the hours and the devices. We take alerts for that set, triage them, and either finish the approved action or escalate. Alerts outside that set stay with your desk, even if they fire on the same night.',
-        'White-label describes whose name is on the ticket. Managed NOC describes the checks and the runbook. This page is the decision to place that queue with an external team while you remain the provider of record.',
+        'White-label describes whose name is on the ticket. That boundary is the [white-label NOC](/white-label-noc-services) page. Managed NOC describes the checks and the runbook. This page is the decision to place that queue with NOC247 while you remain the provider of record. The staffing comparison is [in-house versus outsourcing](/noc-vs-in-house).',
       ],
     },
     {
@@ -223,7 +257,7 @@ const cover = {
     {
       heading: 'Full cover and selected hours',
       paragraphs: [
-        'Full cover means the agreed devices are in the queue for the whole week, including the hours your own desk is also working. Selected hours means we take a window, for example from the end of your working day until the handover the next morning. Both are scoped. Neither is assumed from the other.',
+        'Full cover means the agreed devices are in the queue for the whole week, including the hours your own desk is also working. Selected hours means we take a window, from the end of your working day until the handover the next morning, when that is the window you name. Both are scoped. Neither is assumed from the other. Whose name is on the ticket is the [white-label NOC](/white-label-noc-services). Whether to hire the desk instead is the [in-house comparison](/noc-vs-in-house).',
       ],
       table: {
         caption: 'Plan against a bespoke window. The hours that apply are the ones on the quote.',

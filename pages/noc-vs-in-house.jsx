@@ -4,16 +4,37 @@ import CoverageCalculator from '../components/CoverageCalculator';
 
 const page = {
   path: '/noc-vs-in-house',
-  title: 'In-house NOC vs Outsourced NOC | NOC247',
-  description: 'Compare an in-house NOC and NOC247 on the same hours and devices. The calculator uses your rates. It does not invent a saving.',
+  title: 'In-house NOC vs Outsourcing | NOC247',
+  description:
+    'An in-house NOC is your rota and payroll. NOC247 takes a named queue in your tools. A full week is 4.2 FTE, or 5.25 if 20 percent of paid hours are off the queue.',
   eyebrow: 'Comparison',
-  h1: 'NOC247 versus an in-house NOC: compare the same coverage',
-  lede: 'Compare the same hours and the same devices. A night person with a phone is not the same thing as a queue that is staffed when that person is on leave.',
+  h1: 'How an in-house NOC compares with outsourcing',
+  lede: 'An in-house NOC is the MSP payroll, rota and holiday cover. Outsourcing that queue to NOC247 is a named set of hours and devices, worked in the MSP RMM and PSA. The client contract stays with the MSP.',
   crumbs: [
     { name: 'Home', href: '/' },
     { name: 'In-house comparison', href: '/noc-vs-in-house' },
   ],
   sections: [
+    {
+      id: 'compare',
+      heading: 'How does an in-house NOC compare with outsourcing?',
+      paragraphs: [
+        'Compare the same hours, the same devices and the same actions. If the in-house desk only answers the phone and NOC247 also runs a step the runbook names, those are not the same job. The outsourced work is the [managed NOC](/managed-noc-services-for-msps). Whose name the client sees is the [white-label NOC](/white-label-noc-services).',
+      ],
+      table: {
+        caption: 'An in-house NOC and a NOC247 queue, compared on the same scope.',
+        headers: ['Topic', 'In-house NOC', 'NOC247'],
+        rows: [
+          ['Who staffs the queue', 'The MSP rota, including leave and training cover', 'NOC247, for the hours and devices named on the quote'],
+          ['Seats for a continuous week', '168 / 40 is 4.2 full-time equivalents if no paid hour is lost. If 20 percent of paid hours are off the queue, 168 / (40 x 0.8) is 5.25. Three named shifts are not three people', 'Not a published headcount. The quote is for the queue, not for a named number of employees'],
+          ['Cost', 'Loaded employment cost, plus tools the desk does not already have, plus a one-off transition if you build the desk', 'A quote. This page does not publish a NOC247 price or a saving'],
+          ['Tools', 'The RMM and PSA the MSP chooses', 'A technician account in those same tools. Not a NOC247 platform'],
+          ['What gets done', 'Whatever the MSP runbook and the MSP managers allow', 'Only actions the approved runbook names. Anything else is escalated'],
+          ['Client and brand', 'The MSP', 'The MSP. NOC247 does not take the client contract'],
+          ['What the MSP still does', 'The whole desk', 'Runbook approval, the client conversation, and escalations that come back'],
+        ],
+      },
+    },
     {
       heading: 'Equal scope',
       paragraphs: [

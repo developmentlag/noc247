@@ -1,36 +1,80 @@
-# NOC247 robots policy, reviewed 28 November 2026.
-# Search retrieval is allowed. Training-crawler preferences are unchanged from the
-# previous allow-all file: GPTBot, Google-Extended and ClaudeBot are not disallowed.
-# More specific groups below repeat Allow so the search bots are explicit.
-# Sources checked: https://developers.openai.com/api/docs/bots
+# NOC247 robots policy, reviewed 30 November 2026.
+# Public search and user-triggered retrieval are allowed on public pages.
+# Training crawlers are a separate group. They are still allowed on public pages,
+# matching the previous allow-all file. They are not given a blanket Allow that
+# would override the private-path rules below.
+# Private paths are disallowed for every group. A named bot does not inherit
+# the * group, so each group repeats those Disallow lines.
+# Sources: https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0
+# https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers
+# https://developers.openai.com/api/docs/bots
 # https://privacy.claude.com/en/articles/8896518
-# https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+# https://docs.perplexity.ai/guides/bots
 
-User-agent: *
+User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /internal/
 
 User-agent: Googlebot
 Allow: /
-
-User-agent: Google-Extended
-Allow: /
+Disallow: /api/
+Disallow: /internal/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /internal/
 
 User-agent: ChatGPT-User
 Allow: /
-
-User-agent: GPTBot
-Allow: /
+Disallow: /api/
+Disallow: /internal/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /internal/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+# Training crawlers. Separate from search and user-triggered retrieval.
+# Allowed on public pages so this does not newly cut off training corpora.
+# Disallowed on private paths, same as every other agent.
+# To stop training later, change only this group to Disallow: / and leave the
+# search group above as Allow: /.
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /internal/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /internal/
 
 Sitemap: https://www.noc247.io/sitemap.xml

@@ -1,0 +1,46 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Canonical https://www.noc247.io URLs, one per line or comma-separated. Leave empty to use the latest commit diff.'
+        required: false
+        type: string
+      change_type:
+        description: 'Change type when urls are provided'
+        required: false
+        default: modified
+        type: choice
+        options:
+          - modified
+          - added
+          - deleted
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-www-noc247-io
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Submit changed public URLs after production is live
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          INDEXNOW_BEFORE: ${{ github.event.before }}
+          INDEXNOW_EVENT: ${{ github.event_name }}
+          INDEXNOW_URLS: ${{ github.event.inputs.urls }}
+          INDEXNOW_CHANGE_TYPE: ${{ github.event.inputs.change_type }}
+        run: node scripts/indexnow-submit.mjs

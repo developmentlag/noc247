@@ -28,12 +28,13 @@ export default function ContentPage({
   extra,
   showFlow = false,
   flowTool = '',
+  jsonLd,
 }) {
   const trail = crumbs || [
     { name: 'Home', href: '/' },
     { name: h1, href: path },
   ];
-  const graph = webPageGraph({ path, title, description, crumbs: trail });
+  const graph = jsonLd || webPageGraph({ path, title, description, crumbs: trail });
 
   return (
     <DownloadGate>
@@ -47,7 +48,11 @@ export default function ContentPage({
               <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-accent-600">{eyebrow}</p>
             ) : null}
             <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-brand-700 md:text-5xl">{h1}</h1>
-            {lede ? <p className="mt-6 text-lg leading-8 text-brand-600">{lede}</p> : null}
+            {lede ? (
+              <p className="mt-6 text-lg leading-8 text-brand-600">
+                <RichText text={lede} />
+              </p>
+            ) : null}
           </div>
         </div>
       </section>

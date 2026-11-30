@@ -13,7 +13,7 @@ const hub = {
   description: 'How NOC247 works in your RMM and your ticketing system: account, permissions, alert ownership and where the ticket is written.',
   eyebrow: 'Tools',
   h1: 'NOC support in your RMM and ticketing tools',
-  lede: 'The RMM is where the alert is born. The PSA or ITSM is where the work is owned. NOC247 needs an account in both, with only the rights the runbook uses.',
+  lede: 'The RMM is where the alert is born. The PSA or ITSM is where the work is owned. NOC247 needs an account in both, with only the rights the runbook uses. That account is how the [white-label NOC](/white-label-noc-services) stays inside the MSP tenant.',
   crumbs: [
     { name: 'Home', href: '/' },
     { name: 'Tools', href: '/rmm-integrations' },
